@@ -1,0 +1,29 @@
+# One-time DB creation + seed. deploy.sh runs this once and waits for it.
+# Demo login: admin@example.com / darkmode-admin
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: canvas-db-setup
+  namespace: canvas
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: setup
+          image: localhost:30500/canvas-k3s:latest
+          imagePullPolicy: Always
+          command: [bundle, exec, rake, db:create, db:initial_setup]
+          env:
+            - {name: RAILS_ENV, value: development}
+            - {name: CANVAS_DATABASE_HOST, value: postgres}
+            - {name: POSTGRES_PASSWORD, value: sekret}
+            - {name: ENCRYPTION_KEY, value: facdd3a131ddd8988b14f6e4e01039c93cfa0160}
+            - {name: CANVAS_LMS_ADMIN_EMAIL, value: admin@example.com}
+            - {name: CANVAS_LMS_ADMIN_PASSWORD, value: darkmode-admin}
+            - {name: CANVAS_LMS_ACCOUNT_NAME, value: Dark Mode Class}
+            - {name: CANVAS_LMS_STATS_COLLECTION, value: opt_out}
+          resources:
+            requests: {cpu: 500m, memory: 1Gi}
+            limits: {memory: 4Gi}

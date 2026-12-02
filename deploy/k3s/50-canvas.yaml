@@ -1,0 +1,51 @@
+# Canvas web (Passenger on :80) + delayed_job worker in one pod, sharing tmp/files.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: canvas
+  namespace: canvas
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: canvas}}
+  template:
+    metadata: {labels: {app: canvas}}
+    spec:
+      containers:
+        - name: web
+          image: localhost:30500/canvas-k3s:latest
+          imagePullPolicy: Always
+          ports: [{containerPort: 80}]
+          env: &env
+            - {name: RAILS_ENV, value: development}
+            - {name: CANVAS_DATABASE_HOST, value: postgres}
+            - {name: POSTGRES_PASSWORD, value: sekret}
+            - {name: ENCRYPTION_KEY, value: facdd3a131ddd8988b14f6e4e01039c93cfa0160}
+          readinessProbe:
+            httpGet: {path: /health_check, port: 80}
+            periodSeconds: 10
+            failureThreshold: 30
+          resources:
+            requests: {cpu: "1", memory: 2Gi}
+            limits: {memory: 6Gi}
+          volumeMounts: [{name: files, mountPath: /usr/src/app/tmp/files}]
+        - name: jobs
+          image: localhost:30500/canvas-k3s:latest
+          imagePullPolicy: Always
+          command: [bundle, exec, script/delayed_job, run]
+          env: *env
+          resources:
+            requests: {cpu: 250m, memory: 1Gi}
+            limits: {memory: 3Gi}
+          volumeMounts: [{name: files, mountPath: /usr/src/app/tmp/files}]
+      volumes:
+        - {name: files, emptyDir: {}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: canvas-web
+  namespace: canvas
+spec:
+  selector: {app: canvas}
+  ports: [{port: 80, targetPort: 80}]

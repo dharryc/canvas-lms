@@ -1,0 +1,7 @@
+# Public Funnel hostname of the shared instance (see 60-ingress.yaml).
+development:
+  domain: "canvas.velociraptor-arcturus.ts.net"
+  ssl: true
+production:
+  domain: "canvas.velociraptor-arcturus.ts.net"
+  ssl: true

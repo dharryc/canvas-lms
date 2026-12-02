@@ -1,0 +1,17 @@
+# Public (Tailscale Funnel) HTTPS endpoint -> https://canvas.velociraptor-arcturus.ts.net
+# Remove the funnel annotation to make it tailnet-only.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: canvas
+  namespace: canvas
+  annotations:
+    tailscale.com/funnel: "true"
+spec:
+  ingressClassName: tailscale
+  defaultBackend:
+    service:
+      name: canvas-web
+      port: {number: 80}
+  tls:
+    - hosts: [canvas]

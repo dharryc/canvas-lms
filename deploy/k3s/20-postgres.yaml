@@ -1,0 +1,70 @@
+# Postgres + pgvector. Hard-coded credentials; reachable only inside the cluster.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-init
+  namespace: canvas
+data:
+  init.sh: |
+    #!/bin/bash
+    set -e
+    psql -v ON_ERROR_STOP=1 --username postgres -d template1 <<SQL
+      CREATE EXTENSION IF NOT EXISTS pg_trgm SCHEMA public;
+    SQL
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+  namespace: canvas
+spec:
+  serviceName: postgres
+  replicas: 1
+  selector: {matchLabels: {app: postgres}}
+  template:
+    metadata: {labels: {app: postgres}}
+    spec:
+      containers:
+        - name: postgres
+          image: pgvector/pgvector:pg16
+          args:
+            - -c
+            - max_locks_per_transaction=640
+            - -c
+            - max_stack_depth=5MB
+            - -c
+            - random_page_cost=1.0
+            - -c
+            - shared_buffers=512MB
+            - -c
+            - effective_cache_size=1GB
+          ports: [{containerPort: 5432}]
+          env:
+            - {name: POSTGRES_PASSWORD, value: sekret}
+            - {name: PGDATA, value: /var/lib/postgresql/data/pgdata}
+          readinessProbe:
+            exec: {command: [pg_isready, -U, postgres]}
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 250m, memory: 1Gi}
+            limits: {memory: 3Gi}
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/postgresql/data}
+            - {name: init, mountPath: /docker-entrypoint-initdb.d}
+      volumes:
+        - name: init
+          configMap: {name: postgres-init, defaultMode: 0755}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: {requests: {storage: 20Gi}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: canvas
+spec:
+  selector: {app: postgres}
+  ports: [{port: 5432, targetPort: 5432}]
