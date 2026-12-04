@@ -65,7 +65,7 @@ $discussion-dark-text: $ic-color-dark;
   padding: 0;
 
   .entry {
-    background: $ic-color-light;
+    background: $ic-color-surface;
     border: 1px solid $ic-border-light;
     padding: 0;
     margin: direction-sides($ic-sp 0 $ic-sp*2 $ic-sp*2);
@@ -256,7 +256,7 @@ $discussion-dark-text: $ic-color-dark;
   border-radius: 5px;
   width: 10px;
   height: 10px;
-  background: var(--ic-brand-primary);
+  background: var(--ic-color-fill-primary, var(--ic-brand-primary));
 }
 
 .read .discussion-read-state {
@@ -449,7 +449,7 @@ $discussion-dark-text: $ic-color-dark;
 }
 
 .showMore:hover {
-  background: $ic-color-light;
+  background: $ic-color-surface;
   cursor: pointer;
   a {
     text-decoration: underline;
@@ -667,7 +667,7 @@ $discussion-dark-text: $ic-color-dark;
     overflow: visible;
     box-sizing: border-box;
     padding: $ic-sp;
-    background: $lightBackground;
+    background: $ic-color-surface-panel;
     border: 1px solid $ic-border-light;
   }
   .headerBar:after {
@@ -680,7 +680,7 @@ $discussion-dark-text: $ic-color-dark;
     top: 0; #{direction(left)}: 0; #{direction(right)}: 0;
     z-index: 15; // increase for discussions sticky toolbar
     border-color: $ic-border-light;
-    background: $lightBackground;
+    background: $ic-color-surface-panel;
     min-height: 53px;
     box-shadow: 0 2px 3px rgba(black, 0.1);
     @include breakpoint(tablet) {

@@ -60,7 +60,7 @@
     float: direction(left);
     height: 610px;
     width: 201px;
-    background-color: $ic-color-light;
+    background-color: $ic-color-surface;
     overflow-x: auto;
     overflow-y: hidden;
     padding-bottom: 15px;
@@ -78,7 +78,7 @@
     position: relative;
     border: none;
     border-radius: 0px 0px 5px;
-    background-color: $ic-color-light;
+    background-color: $ic-color-surface;
     .learning_outcome {
       label.span3 {
         margin-#{direction(left)}: 0px;
@@ -192,7 +192,7 @@ ul.outcome-level {
           top:0;
           width: 4px;
           height: 100%;
-          background: var(--ic-brand-primary);
+          background: var(--ic-color-fill-primary, var(--ic-brand-primary));
         }
         &:hover {
           background-color: $ic-bg-light-primary;
@@ -200,7 +200,7 @@ ul.outcome-level {
       }
       &.droppable {
         a {
-          background-color: $lightBackground;
+          background-color: $ic-color-surface-panel;
           color: #bbb;
         }
       }
@@ -234,7 +234,7 @@ ul.outcome-level {
 }
 
 .friendly-description {
-  background-color: $ic-color-medium-light;
+  background-color: $ic-color-surface-panel;
   padding: 8px;
   margin-top: 10px;
   .friendly-description-info {
@@ -264,7 +264,7 @@ table.criterion th {
   text-align: center;
   vertical-align: top;
   &.total {
-    background-color: $lightBackground;
+    background-color: $ic-color-surface-panel;
   }
 }
 
@@ -276,7 +276,7 @@ table.criterion td {
   text-align: center;
   vertical-align: top;
   &.total {
-    background-color: $lightBackground;
+    background-color: $ic-color-surface-panel;
   }
 }
 

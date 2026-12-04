@@ -227,7 +227,7 @@ body:not(.with-left-side) .ic-app-nav-toggle-and-crumbs--files {
       top:0;
       width: 4px;
       height: 100%;
-      background: var(--ic-brand-primary);
+      background: var(--ic-color-fill-primary, var(--ic-brand-primary));
     }
   }
 

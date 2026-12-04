@@ -114,10 +114,11 @@ $btnInverseBackgroundHighlight:     $grayDarker !default;
 
 // Forms
 // -------------------------
-$inputBackground:               $white !default;
-$inputBorder:                   $gray30 !default;
+// Form colors follow the page's palette (base/color_scheme).
+$inputBackground:               var(--ic-color-surface, #{$white}) !default;
+$inputBorder:                   var(--ic-color-border-strong, #{$gray30}) !default;
 $inputBorderRadius:             $baseBorderRadius !default;
-$inputDisabledBackground:       $grayLighter !default;
+$inputDisabledBackground:       var(--ic-color-surface-disabled, #{$grayLighter}) !default;
 $formActionsBackground:         #F2F4F4 !default;
 $inputHeight:                   $baseLineHeight + 10px; // base line-height + 8px vertical padding + 2px top/bottom border
 $inputHeightRem:                $baseLineHeightRem + 0.625rem;
@@ -158,8 +159,8 @@ $zindexModal:             1050 !default;
 
 // Input placeholder text color
 // -------------------------
-$placeholderText: $grayLight;
-@if $use_high_contrast { $placeholderText: #777 } // #777 on white is 4.5 contrast ratio
+$placeholderText: var(--ic-color-text-hint, #{$grayLight});
+@if $use_high_contrast { $placeholderText: var(--ic-color-text-hint, #777) } // #777 on white is 4.5 contrast ratio
 
 // Hr border color
 // -------------------------

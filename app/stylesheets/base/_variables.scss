@@ -139,42 +139,29 @@ $ic-bg-light-neutral-text: #334451;
   $ic-bg-light-neutral: #F2F4F4;
 }
 
-$ic-bg-light-primary: #E0EBF5;
+// The tinted backgrounds below, and the text that goes on them, follow the
+// page's palette (base/color_scheme). The colors here are the light ones.
+$ic-bg-light-primary: var(--ic-color-tint-primary, #E0EBF5);
+$ic-bg-light-primary-text: var(--ic-color-text-primary, #2B7ABC);
 
 @if $use_high_contrast {
-  $ic-bg-light-primary: #E0EBF5;
+  $ic-bg-light-primary-text: var(--ic-color-text-primary, #0A5A9E);
 }
 
-$ic-bg-light-primary-text: #2B7ABC;
+$ic-bg-light-success: var(--ic-color-tint-success, #DCEEE4);
+$ic-bg-light-success-text: var(--ic-color-text-success, #03893D);
 
 @if $use_high_contrast {
-  $ic-bg-light-primary-text: #0A5A9E;
+  $ic-bg-light-success-text: var(--ic-color-text-success, #{$ic-color-success});
 }
 
-$ic-bg-light-success: #DCEEE4;
+$ic-bg-light-alert: var(--ic-color-tint-alert, #FCE4E5);
+$ic-bg-light-alert-text: var(--ic-color-text-alert, #CF4A00);
+$ic-bg-light-danger: var(--ic-color-tint-danger, #FCE4E5);
+$ic-bg-light-danger-text: var(--ic-color-text-danger, #E62429);
 
 @if $use_high_contrast {
-  $ic-bg-light-success: #DCEEE4;
-}
-
-$ic-bg-light-success-text: #03893D;
-
-@if $use_high_contrast {
-  $ic-bg-light-success-text: $ic-color-success;
-}
-
-$ic-bg-light-alert: #FCE4E5;
-$ic-bg-light-alert-text: #CF4A00;
-$ic-bg-light-danger: #FCE4E5;
-
-@if $use_high_contrast {
-  $ic-bg-light-danger: #FCE4E5;
-}
-
-$ic-bg-light-danger-text: #E62429;
-
-@if $use_high_contrast {
-  $ic-bg-light-danger-text: $ic-color-danger;
+  $ic-bg-light-danger-text: var(--ic-color-text-danger, #{$ic-color-danger});
 }
 
 //====================================
@@ -241,7 +228,7 @@ $h3-font-size: 19px;
 // Layout Functional Variables
 //============================
 $ic-body-background-color: lighten($ic-color-neutral, 4);
-$ic-content-background-color: $ic-color-light;
+$ic-content-background-color: var(--ic-color-surface, #{$ic-color-light});
 $ic-content-padding: 15px;
 $ic-header-background: #34444f;
 $ic-header-primary-width: 84px;
@@ -255,17 +242,30 @@ $ic-right-side-width: $ic-sp*24;
 $ic-breadcrumbs-height: 4.5rem;
 
 //============================
+// Palette Variables
+//============================
+// Colors that follow the page's palette, light or dark (base/color_scheme).
+// Prefer these to fixed colors. The fallbacks are the light colors, for
+// stylesheets loaded on pages without the common bundle.
+$ic-color-surface: var(--ic-color-surface, #{$ic-color-light});
+$ic-color-surface-secondary: var(--ic-color-surface-secondary, #{$ic-bg-light-neutral});
+$ic-color-text-strong: var(--ic-color-text-strong, #{$ic-color-dark});
+// Light gray panels ($ic-color-medium-light). Not surface-secondary, because
+// in light high contrast these are white. The variable is set only in dark.
+$ic-color-surface-panel: var(--ic-color-surface-panel, #{$ic-color-medium-light});
+
+//============================
 // List Functional Variables
 //============================
-$ic-list-item-background--hover: #eef7ff;
-$ic-list-item-background--selected: #d9edf9;
+$ic-list-item-background--hover: var(--ic-color-surface-hover, #eef7ff);
+$ic-list-item-background--selected: var(--ic-color-surface-selected, #d9edf9);
 
 //=====================
 // Global border colors
 //=====================
-$ic-border-color: $tiara;
+$ic-border-color: var(--ic-color-border, #{$tiara});
 // If it's a light border, it should be this color.
-$ic-border-light: $tiara;
+$ic-border-light: var(--ic-color-border, #{$tiara});
 // If it's a dark border, it should be this color.
 // the most often use case for this is when the line is
 // dashed on a light gray background so it visually
@@ -278,20 +278,22 @@ $ic-border-dark: $heather;
 $ic-font-color-light: $ic-color-light;
 $ic-font-color-dark: var(--ic-brand-font-color-dark);
 
+// High contrast text colors are fixed, so brand colors can't lower contrast.
+// They read the palette first, so dark mode replaces them.
 @if $use_high_contrast {
-  $ic-font-color-dark: $ic-color-dark;
+  $ic-font-color-dark: var(--ic-color-text-strong, #{$ic-color-dark});
 }
 
 $ic-font-color--subdued: var(--ic-brand-font-color-dark-lightened-15);
 
 @if $use_high_contrast {
-  $ic-font-color--subdued: $ic-color-medium-darker;
+  $ic-font-color--subdued: var(--ic-color-text-muted, #{$ic-color-medium-darker});
 }
 
 $ic-hint-text: var(--ic-brand-font-color-dark-lightened-28);
 
 @if $use_high_contrast {
-  $ic-hint-text: $ic-color-medium;
+  $ic-hint-text: var(--ic-color-text-hint, #{$ic-color-medium});
 }
 
 // textColor is a deprecated Bootstrap 2 variable. Please use $ic-font-color-dark!
@@ -309,7 +311,7 @@ $ic-icon-link-color-hover: var(--ic-brand-font-color-dark-lightened-15);
 $ic-icon-link-color: var(--ic-brand-font-color-dark-lightened-28);
 
 @if $use_high_contrast {
-  $ic-icon-link-color: lighten($ic-font-color-dark, 12%);
+  $ic-icon-link-color: var(--ic-color-text-hint, #{lighten($ic-color-dark, 12%)});
 }
 
 // linkColor is a deprecated Bootstrap 2 variable

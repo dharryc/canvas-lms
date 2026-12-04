@@ -102,7 +102,7 @@ $turnitin_gray: #808080;
   }
   &.submission_error, &.submission_pending {
     background-color: $turnitin_gray;
-    color: $ic-color-dark; // Revert to original color (no text displayed in these states)
+    color: $ic-color-text-strong; // Revert to original color (no text displayed in these states)
   }
   &.pending_score {
     background-image: url(/images/turnitin_submission_pending.png);

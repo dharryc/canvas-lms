@@ -48,7 +48,7 @@
 
 .ColorPicker__Container {
   width: 174px;
-  background: $ic-color-light;
+  background: $ic-color-surface;
   box-sizing: border-box;
   padding: $ic-sp;
   position: relative;
@@ -77,7 +77,7 @@
   }
   &:before {
     border-color: rgba(215, 215, 215, 0);
-    border-#{direction(right)}-color: darken($ic-border-light, 4%);
+    border-#{direction(right)}-color: darken($tiara, 4%);
     border-width: $ic-sp;
     margin-top: -($ic-sp);
   }
@@ -94,7 +94,7 @@
   }
   &:before {
     border-#{direction(right)}-color: rgba(255,255,255,0);
-    border-#{direction(left)}-color: darken($ic-border-light, 4%);
+    border-#{direction(left)}-color: darken($tiara, 4%);
   }
 }
 

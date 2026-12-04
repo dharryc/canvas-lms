@@ -155,6 +155,8 @@ export interface EnvCommon {
   help_link_name: string
   help_link_icon: string
   use_high_contrast: boolean
+  /** The page's palette. See doc/dark_mode.md. */
+  color_scheme: 'light' | 'dark'
   use_dyslexic_font?: boolean
   widget_dashboard?: boolean
   widget_dashboard_overridable?: boolean

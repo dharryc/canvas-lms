@@ -32,6 +32,7 @@
   flex-wrap: wrap;
   border-bottom: 1px solid $ic-border-light;
   background: rgba($ic-color-light, 0.95);
+  background: color-mix(in srgb, #{$ic-color-surface} 95%, transparent);
   box-sizing: border-box;
   height: $ic-breadcrumbs-height;
   &.small {

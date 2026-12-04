@@ -21,17 +21,17 @@ pre {
   font-family: $ic-font-family-monospace;
   font-size: 0.75rem;
   border-radius: $ic-border-radius;
-  background-color: $ic-bg-light-neutral;
+  background-color: $ic-color-surface-secondary;
   border: 1px solid $ic-border-color;
 }
 
 code {
   padding: 0.125rem 0.25rem;
-  color: #C71F23;
+  color: var(--ic-color-code-text, #C71F23);
 }
 
 pre {
-  color: $ic-color-dark;
+  color: $ic-color-text-strong;
   display: block;
   padding: $ic-sp * 0.75;
   margin: 0 0 $ic-sp;

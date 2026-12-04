@@ -296,6 +296,12 @@ module ApplicationHelper
       (I18n.rtl? ? "_rtl" : "")
   end
 
+  # The palette for this page, set as data-color-scheme on <html> and as
+  # ENV.color_scheme. See doc/dark_mode.md.
+  def active_color_scheme
+    @current_user&.prefers_dark_mode? ? "dark" : "light"
+  end
+
   def css_url_for(bundle_name, plugin: false, force_high_contrast: false)
     bundle_path =
       if plugin

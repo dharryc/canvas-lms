@@ -102,7 +102,7 @@
 
     &:hover,
     &:focus {
-      background: $ic-color-light !important;
+      background: $ic-color-surface !important;
       color: var(--ic-brand-global-nav-menu-item__text-color--active);
     }
   }

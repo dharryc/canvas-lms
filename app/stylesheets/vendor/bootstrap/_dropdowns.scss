@@ -90,7 +90,7 @@
 .dropdown-submenu:hover > a {
   text-decoration: none;
   color: $dropdownLinkColorHover;
-  background: var(--ic-brand-primary);
+  background: var(--ic-color-fill-primary, var(--ic-brand-primary));
 }
 
 // Active state

@@ -29,7 +29,7 @@
     margin: 0 0 $ic-sp;
     li {
       .progression-module {
-        background-color: $lightBackground;
+        background-color: $ic-color-surface-panel;
         padding: 0;
         .name, .status.no_subtitle {
           padding: $ic-sp;
@@ -66,7 +66,7 @@
 
 #progression_students {
   height: 450px;
-  background-color: $lightBackground;
+  background-color: $ic-color-surface-panel;
   border: 1px solid $ic-border-light;
   p {
     padding: 8px;

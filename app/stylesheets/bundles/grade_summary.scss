@@ -275,7 +275,7 @@ body:not(.responsive_student_grades_page) {
   a.toggle_comments_link,
   a.toggle_score_details_link,
   a.toggle_rubric_assessments_link {
-    background-color: $ic-color-medium-light;
+    background-color: $ic-color-surface-panel;
     padding: 4px 6px;
     border: 1px solid $ic-border-color;
     border-radius: 4px;
@@ -750,7 +750,7 @@ $outcome-border: 1px solid #BCC2CA;
   }
 
   .turnitin_similarity_score {
-    color: $ic-color-dark;
+    color: $ic-color-text-strong;
   }
 }
 

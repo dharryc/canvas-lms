@@ -9,7 +9,7 @@
   font-weight: bold;
   line-height: $baseLineHeight;
   color: $black;
-  text-shadow: 0 1px 0 rgba(255,255,255,1);
+  text-shadow: var(--ic-text-shadow-light, 0 1px 0 rgba(255,255,255,1));
   opacity: 0.8;
   @if $use_high_contrast { text-decoration: none; }
   &:hover, &:focus {

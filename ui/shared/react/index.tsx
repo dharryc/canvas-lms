@@ -22,6 +22,7 @@ import {getTheme, loadCareerTheme} from '@instructure/platform-instui-bindings'
 import React, {useEffect, useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import ReactDOM, {flushSync} from 'react-dom'
+import {applyDarkColorScheme} from './darkTheme'
 
 type Options = {
   highContrast?: boolean
@@ -40,16 +41,23 @@ declare global {
 
 function getStableTheme(options: Options = {}): ThemeOrOverride {
   const brandVariables = options.brandVariables ?? window.CANVAS_ACTIVE_BRAND_VARIABLES ?? undefined
-  const key = `${options.highContrast}|${ENV.K5_USER}|${ENV.USE_CLASSIC_FONT}|${ENV.use_dyslexic_font}|${brandVariables ? JSON.stringify(brandVariables) : ''}`
+  const dark = window.ENV?.color_scheme === 'dark'
+  const key = `${dark}|${options.highContrast}|${ENV.use_high_contrast}|${ENV.K5_USER}|${ENV.USE_CLASSIC_FONT}|${ENV.use_dyslexic_font}|${brandVariables ? JSON.stringify(brandVariables) : ''}`
   if (key !== _cachedKey) {
     _cachedKey = key
-    const theme = getTheme({
-      highContrast: Boolean(options.highContrast),
+    const highContrast = Boolean(options.highContrast)
+    const lightTheme = getTheme({
+      highContrast,
       brandVariables,
       k5User: Boolean(ENV.K5_USER),
       useClassicFont: Boolean(ENV.USE_CLASSIC_FONT),
       useDyslexicFont: Boolean(ENV.use_dyslexic_font),
     })
+    // The page's CSS uses the high contrast dark palette whenever the user has
+    // high contrast on, so the components do too. See doc/dark_mode.md.
+    const theme = dark
+      ? applyDarkColorScheme(lightTheme, highContrast || Boolean(ENV.use_high_contrast))
+      : lightTheme
     // Platform's getTheme only zeros transitions when NODE_ENV === 'test'.
     // Selenium runs with NODE_ENV !== 'test' but sets window.INST.environment;
     // without this, modal animations cause flaky click-intercepted failures.

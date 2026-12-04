@@ -52,7 +52,7 @@
     background: #d5dde3;
     background: linear-gradient(to bottom, #e0e6eb, #d4dce2);
     font-weight: bold;
-    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.75);
+    text-shadow: var(--ic-text-shadow-light, 1px 1px 0 rgba(255, 255, 255, 0.75));
   }
   .ui-datepicker-time {
     @extend .ui-dialog-buttonpane;
@@ -79,7 +79,7 @@
 }
 
 .ui-datepicker-header.ui-widget-header {
-  background: $ic-color-light;
+  background: $ic-color-surface;
   box-shadow: none;
   padding: 6px 0;
   border-color: $ic-border-light;
@@ -131,7 +131,7 @@
     }
   }
   &.ui-state-default.ui-state-active {
-    background: var(--ic-brand-primary);
+    background: var(--ic-color-fill-primary, var(--ic-brand-primary));
     color: $ic-color-light;
     border-color: var(--ic-brand-primary-darkened-10);
     text-shadow: none;

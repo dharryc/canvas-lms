@@ -31,7 +31,7 @@
 }
 .progress-bar__bar {
   transition: width 0.1s;
-  background: var(--ic-brand-primary);
+  background: var(--ic-color-fill-primary, var(--ic-brand-primary));
   position: absolute;
   top: 0; #{direction(left)}: 0;
   height: 100%; width: 0;

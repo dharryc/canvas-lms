@@ -61,7 +61,7 @@ $new-total-border-radius: 3px;
     color: white;
   }
   .new-items {
-    background-color: var(--ic-brand-primary);
+    background-color: var(--ic-color-fill-primary, var(--ic-brand-primary));
     margin-#{direction(right)}: -$new-total-border-radius;
     padding-#{direction(right)}: $new-total-padding + $new-total-border-radius;
   }

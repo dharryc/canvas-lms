@@ -183,7 +183,7 @@
 }
 
 .ui-sortable-helper {
-  background-color: $ic-color-light;
+  background-color: $ic-color-surface;
   border: 1px solid $ic-border-dark !important;
   box-shadow: 0px 1px 16px rgba(black, 0.3);
 }
@@ -207,7 +207,7 @@
   align-items: center;
 
   & button {
-    color: #3d454c;
+    color: var(--ic-color-text-body, #3d454c);
   }
 }
 
@@ -217,10 +217,10 @@
 
 .accessible-toggler {
   @include ic-focus-base;
-  color: #333;
+  color: var(--ic-color-text-body, #333);
   &:focus { @include ic-focus-variant; }
   &:hover, &:focus {
-    color: #333;
+    color: var(--ic-color-text-body, #333);
     text-decoration: none;
   }
 }

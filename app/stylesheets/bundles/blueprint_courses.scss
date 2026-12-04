@@ -254,7 +254,7 @@
     #{direction(right)}: 0;
 
     .bca-table__head {
-      background: $ic-color-medium-light;
+      background: $ic-color-surface-panel;
 
       th {
         line-height: 180%;
@@ -369,7 +369,7 @@
 
 .bcc__master-child-stack__box {
   padding: 1em;
-  background: $ic-color-medium-light;
+  background: $ic-color-surface-panel;
   width: 235px;
   box-shadow: 0 1px 2px 1px rgba(0, 0, 0, .2);
   position: relative;

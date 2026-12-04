@@ -76,7 +76,7 @@
     min-width: 20px;
     line-height: 20px;
     border-radius: 10px;
-    background: var(--ic-brand-primary);
+    background: var(--ic-color-fill-primary, var(--ic-brand-primary));
     color: $ic-color-light;
     display: inline-block;
     text-align: center;
@@ -94,7 +94,7 @@
     width: 10px;
     height: 10px;
     margin-#{direction(left)}: -15px;
-    background-color: var(--ic-brand-primary);
+    background-color: var(--ic-color-fill-primary, var(--ic-brand-primary));
     border-radius: 5px;
   }
 }

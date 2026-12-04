@@ -93,13 +93,13 @@
 .published-status {
   &.published {
     font-weight: bold;
-    @if $use_high_contrast { color: darken($ic-color-success, 4%); }
-    @else { color: $ic-color-success; }
+    @if $use_high_contrast { color: var(--ic-color-text-success, #{darken($ic-color-success, 4%)}); }
+    @else { color: var(--ic-color-text-success, #{$ic-color-success}); }
   }
 
   &.unpublished {
     font-weight: normal;
-    color: $ic-color-icon-disabled;
+    color: var(--ic-color-text-hint, #{$ic-color-icon-disabled});
   }
 
   &.hiddenState {
@@ -119,7 +119,7 @@
 
   &.unpublished-course {
     font-weight: bold;
-    color: $ic-color-dark;
+    color: $ic-color-text-strong;
   }
 
   &.completed-course {

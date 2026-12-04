@@ -17,7 +17,7 @@
  */
 
 $checkbox-bg-color:     $ic-color-light;
-$card-fg-color:         $ic-color-dark;
+$card-fg-color:         $ic-color-text-strong;
 $icon-fg-color:         $ic-color-light;
 $icon-default-color:    $ic-color-dark;
 $icon-assignment-color: $ic-color-action;
@@ -28,7 +28,7 @@ $icon-discussion-color: $ic-color-alert;
   height: 156px;
   width: 180px;
   border: 1px solid $ic-border-color;
-  background: $ic-color-medium-light;
+  background: $ic-color-surface-panel;
   position: relative;
   transition: all .2s;
 

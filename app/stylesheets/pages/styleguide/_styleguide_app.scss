@@ -25,7 +25,7 @@
 }
 
 .Sg-Header {
-  background: $ic-color-medium-light;
+  background: $ic-color-surface-panel;
   border-#{direction(left)}: 0.25rem solid var(--ic-brand-primary);
   padding: $ic-sp $ic-sp * 2;
 }
@@ -78,7 +78,7 @@
 }
 .Colorguide-var {
   display: block;
-  background: $ic-color-light;
+  background: $ic-color-surface;
   border-top: 1px solid $ic-color-medium-light;
   padding: 10px;
 }
@@ -94,8 +94,8 @@
 .Colorguide-color--medium-lighter {background: $ic-color-medium-lighter;}
 .Colorguide-color--border-dark    {background: $ic-border-dark;}
 .Colorguide-color--border-light   {background: $ic-border-light;}
-.Colorguide-color--medium-light   {background: $ic-color-medium-light;}
-.Colorguide-color--light          {background: $ic-color-light;}
+.Colorguide-color--medium-light   {background: $ic-color-surface-panel;}
+.Colorguide-color--light          {background: $ic-color-surface;}
 
 
 .sg-bg-color-example {
@@ -109,7 +109,7 @@
   }
 
   &--neutral {
-    background: $ic-bg-light-neutral;
+    background: $ic-color-surface-secondary;
     color: $ic-bg-light-neutral-text;
 
     @if $use_high_contrast {

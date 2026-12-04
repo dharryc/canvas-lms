@@ -711,6 +711,39 @@ describe ApplicationHelper do
     end
   end
 
+  describe "#active_color_scheme" do
+    let(:user) { user_factory }
+
+    before do
+      allow(Account).to receive(:current_domain_root_account).and_return(Account.default)
+    end
+
+    it "is light without a user" do
+      expect(helper.active_color_scheme).to eql "light"
+    end
+
+    context "when the institution offers dark mode" do
+      before { Account.default.enable_feature!(:dark_mode) }
+
+      it "is light when the user hasn't turned dark mode on" do
+        @current_user = user
+        expect(helper.active_color_scheme).to eql "light"
+      end
+
+      it "is dark when the user turned dark mode on" do
+        user.enable_feature!(:use_dark_mode)
+        @current_user = user
+        expect(helper.active_color_scheme).to eql "dark"
+      end
+    end
+
+    it "is light when the institution doesn't offer dark mode, even if the user turned it on" do
+      user.enable_feature!(:use_dark_mode)
+      @current_user = user
+      expect(helper.active_color_scheme).to eql "light"
+    end
+  end
+
   describe "map_groups_for_planner" do
     context "with planner enabled" do
       before do

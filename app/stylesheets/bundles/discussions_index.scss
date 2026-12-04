@@ -37,7 +37,7 @@
   padding: 10px;
   border: 1px solid $ic-border-color;
   border-bottom: 0px;
-  background-color: $ic-color-light;
+  background-color: $ic-color-surface;
 }
 
 div.author_post a span.user_content{
@@ -88,7 +88,7 @@ div.author_post a span.user_content{
 .closed-for-comments-discussions-v2__wrapper {
   padding: 10px;
   border: 1px solid $ic-border-color;
-  background-color: $ic-color-light;
+  background-color: $ic-color-surface;
 }
 
 .discussions-v2__spinnerWrapper {
@@ -108,7 +108,7 @@ div.author_post a span.user_content{
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: $ic-color-light;
+  background-color: $ic-color-surface;
   border: 0.125rem dashed $ic-border-color;
   border-radius: 0.5rem;
 
@@ -126,11 +126,11 @@ div.author_post a span.user_content{
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: $ic-color-light;
+  background-color: $ic-color-surface;
   border: 1px dashed #ccc;
 }
 .ic-discussion-row {
-  background-color: $ic-color-light;
+  background-color: $ic-color-surface;
 }
 
 span .mention {

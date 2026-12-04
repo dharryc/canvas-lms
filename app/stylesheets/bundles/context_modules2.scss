@@ -147,10 +147,10 @@
     }
 
     tbody {
-      background-color: white;
-      border: 1px solid #c2c9d1;
+      background-color: $ic-color-surface;
+      border: 1px solid var(--ic-color-border-strong, #c2c9d1);
       tr:hover {
-        background-color: #F6F8F9;
+        background-color: var(--ic-color-surface-hover, #F6F8F9);
       }
     }
 
@@ -259,7 +259,7 @@ tbody.sortable tr {
 }
 
 tr.ui-sortable-helper {
-  background-color: white;
+  background-color: $ic-color-surface;
 }
 
 tbody.sortable.empty2 {

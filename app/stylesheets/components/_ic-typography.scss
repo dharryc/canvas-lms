@@ -41,7 +41,7 @@ body {
   @include fontSize($ic-font-size);
   font-weight: normal;
   line-height: $ic-line-height;
-  color: $ic-font-color-dark;
+  color: var(--ic-color-text);
   -webkit-font-smoothing: antialiased; // needed to help render the iconFont clearer
   -moz-osx-font-smoothing: grayscale; // needed to help render the iconFont clearer
 }
@@ -73,7 +73,7 @@ cite {
   line-height: $ic-line-height * 1.5;
 }
 .muted {
-  @if $use_high_contrast { color: darken($ic-hint-text, 20%); }
+  @if $use_high_contrast { color: var(--ic-color-text-hint, #{darken($ic-color-medium, 20%)}); }
   @else { color: $ic-hint-text; }
 }
 .text-warning { color: $ic-color-alert; }

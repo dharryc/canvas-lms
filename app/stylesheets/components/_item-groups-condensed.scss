@@ -19,7 +19,7 @@
 @import 'base/environment';
 
 .item-group-container {
-  background: $ic-color-light;
+  background: var(--ic-color-surface);
   padding-bottom: $ic-sp*6;
   border: 0;
 
@@ -39,7 +39,7 @@
 
   .ig-header {
     margin-top: 15px;
-    background-color: $ic-bg-light-neutral;
+    background-color: $ic-color-surface-secondary;
     border: 1px solid $ic-border-light;
     padding: direction-sides($ic-sp $ic-sp*0.5); // match the ig-list and ig-row that appear below the header
     color: $ic-font-color-dark;
@@ -54,7 +54,7 @@
   .ig-row {
     border-top-width: 0;
     border-radius: 0;
-    background: #fff;
+    background: var(--ic-color-surface);
     border-bottom: 1px solid $ic-border-light;
   }
 
@@ -72,7 +72,7 @@
   }
 
   .item-group-expandable {
-    background-color: $ic-color-light;
+    background-color: var(--ic-color-surface);
     border: 1px solid $ic-border-light;
     border-top: none;
 
@@ -105,7 +105,7 @@
     }
 
     .ig-sublist {
-      background-color: $ic-bg-light-neutral;
+      background-color: $ic-color-surface-secondary;
       box-shadow: inset 0 1px 0 #f0f0f0;
       border-top: 1px solid $ic-border-light;
       border-bottom: 1px solid $ic-border-light;

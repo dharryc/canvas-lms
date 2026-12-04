@@ -1,6 +1,7 @@
+// Content and default colors follow the page's palette (base/color_scheme).
 $fsDefault: 12px;
-$borderColorContent: #aaa;
-$bgColorContent: #fff;
+$borderColorContent: var(--ic-color-border-strong, #aaa);
+$bgColorContent: var(--ic-color-surface, #fff);
 $fcContent: $ic-font-color-dark;
 
 $fcHeader: hsl(0, 0%, 20%);
@@ -9,12 +10,12 @@ $textShadowHeader: hsla(0, 100%, 100%, 0.75);
 $gradientTopHeader: hsl(207, 22%, 90%);
 $gradientBottomHeader: hsl(206, 20%, 86%);
 
-$borderColorDefault: #ccc;
-$fcDefault: #333;
-$fcHover: #313131;
+$borderColorDefault: var(--ic-color-divider, #ccc);
+$fcDefault: var(--ic-color-text-body, #333);
+$fcHover: var(--ic-color-text-body, #313131);
 
-$borderColorHover: #9D9D9D;
-$fcHover: #313131;
+$borderColorHover: var(--ic-color-border-strong, #9D9D9D);
+$fcHover: var(--ic-color-text-body, #313131);
 
 $borderColorActive: hsl(207, 74%, 45%);
 $bgColorActive: hsl(198, 96%, 47%);

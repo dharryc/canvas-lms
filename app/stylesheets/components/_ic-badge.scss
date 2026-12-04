@@ -18,7 +18,7 @@
 
 @mixin ic-badge-maker(
   $circle-size: 20px,
-  $background-color: var(--ic-brand-primary),
+  $background-color: var(--ic-color-fill-primary, var(--ic-brand-primary)),
   $text-color: $ic-color-light,
   $font-size: 11px) {
 
@@ -39,7 +39,7 @@
 .ic-badge {
   @include ic-badge-maker;
   &.ic-badge--neutral {
-    background: $ic-bg-light-neutral;
+    background: $ic-color-surface-secondary;
     color: $ic-font-color-dark;
   }
   &.ic-badge--success { background: $ic-color-success; }

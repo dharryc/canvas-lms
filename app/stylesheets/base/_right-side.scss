@@ -104,10 +104,10 @@
     }
     em, p {
       @if $use_high_contrast {
-        color: #555;
+        color: var(--ic-color-text-hint, #555);
       }
       @else {
-        color: #777;
+        color: var(--ic-color-text-hint, #777);
       }
     }
     .more_link {

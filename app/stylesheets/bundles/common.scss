@@ -22,6 +22,9 @@
 // Variables (including Bootstrap and jQuery UI), mixins, and functions
 @import 'base/environment';
 
+// Palettes (light, dark) as CSS custom properties
+@import 'base/color_scheme';
+
 // Reset
 @import 'components/ic-reset';
 

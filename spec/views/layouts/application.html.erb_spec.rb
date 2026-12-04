@@ -33,6 +33,21 @@ describe "layouts/application" do
     expect(doc.at_css(".ic-app.content-only")).to be_nil
   end
 
+  describe "color scheme" do
+    it "marks the page as light by default" do
+      render "layouts/application"
+      expect(doc.at_css("html")["data-color-scheme"]).to eql "light"
+    end
+
+    it "marks the page as dark when the user turned dark mode on" do
+      allow(Account).to receive(:current_domain_root_account).and_return(Account.default)
+      Account.default.enable_feature!(:dark_mode)
+      @current_user.enable_feature!(:use_dark_mode)
+      render "layouts/application"
+      expect(doc.at_css("html")["data-color-scheme"]).to eql "dark"
+    end
+  end
+
   context "with content_only=true" do
     before do
       allow(controller).to receive(:params).and_return({ content_only: "true" })

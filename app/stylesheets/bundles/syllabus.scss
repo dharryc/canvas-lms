@@ -51,7 +51,7 @@
   tr.date {
     &.date_passed {
       > td, > th {
-        background-color: $ic-color-medium-light;
+        background-color: $ic-color-surface-panel;
       }
     }
     .day_date {
@@ -72,7 +72,7 @@
 
     &.date_passed {
       td, th {
-        background-color: $ic-color-medium-light;
+        background-color: $ic-color-surface-panel;
       }
       &.details {
         color: #444;

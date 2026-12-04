@@ -731,4 +731,35 @@ describe FeatureFlags::Hooks do
       expect(result).to be false
     end
   end
+
+  describe "use_dark_mode_visible_on_hook" do
+    let(:domain_root_account) { instance_double(Account) }
+    let(:user) { User.new }
+
+    before do
+      allow(Account).to receive(:current_domain_root_account).and_return(domain_root_account)
+    end
+
+    it "returns true for a user when the domain root account has dark mode" do
+      allow(domain_root_account).to receive(:feature_enabled?).with(:dark_mode).and_return(true)
+
+      expect(FeatureFlags::Hooks.use_dark_mode_visible_on_hook(user)).to be true
+    end
+
+    it "returns false for a user when the domain root account doesn't have dark mode" do
+      allow(domain_root_account).to receive(:feature_enabled?).with(:dark_mode).and_return(false)
+
+      expect(FeatureFlags::Hooks.use_dark_mode_visible_on_hook(user)).to be false
+    end
+
+    it "returns false when there is no domain root account" do
+      allow(Account).to receive(:current_domain_root_account).and_return(nil)
+
+      expect(FeatureFlags::Hooks.use_dark_mode_visible_on_hook(user)).to be false
+    end
+
+    it "returns false for contexts other than users" do
+      expect(FeatureFlags::Hooks.use_dark_mode_visible_on_hook(Account.new)).to be false
+    end
+  end
 end

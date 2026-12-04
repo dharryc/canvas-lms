@@ -93,7 +93,7 @@
   box-shadow: 0 1px 8px rgba(black, 0.25);
   border: 2px solid;
   border-radius: $baseBorderRadius*2;
-  background-color: $ic-color-light;
+  background-color: $ic-color-surface;
 
   .close_link {
     position: absolute;
@@ -135,7 +135,7 @@
 
 .ic-flash-info {
   border-color: var(--ic-brand-primary);
-  .ic-flash__icon { background-color: var(--ic-brand-primary); }
+  .ic-flash__icon { background-color: var(--ic-color-fill-primary, var(--ic-brand-primary)); }
 }
 
 .ic-flash-success {
@@ -279,7 +279,7 @@ $ic-notification-border-thickness: 2px;
 }
 
 .ic-notification__icon {
-  background: var(--ic-brand-primary);
+  background: var(--ic-color-fill-primary, var(--ic-brand-primary));
   flex: 0 0 $ic-sp*4;
   position: relative;
   display: flex;
@@ -306,7 +306,7 @@ $ic-notification-border-thickness: 2px;
   flex: 1;
   padding: $ic-sp;
   box-sizing: border-box;
-  background: $ic-color-light;
+  background: $ic-color-surface;
   position: relative;
 }
 

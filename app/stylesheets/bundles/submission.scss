@@ -122,7 +122,7 @@ body.is-inside-submission-frame {
     @if $use_high_contrast {
       background-color: #FFF;
     } @else {
-      background-color: $ic-bg-light-neutral;
+      background-color: $ic-color-surface-secondary;
     }
     @include breakpoint(desktop) { border-#{direction(left)}: 1px solid $ic-border-light; }
   }
@@ -154,7 +154,7 @@ body.is-inside-submission-frame {
 
 .file-upload-submission-table {
   width: 100%;
-  background: $ic-color-light;
+  background: $ic-color-surface;
   border-collapse: collapse;
 
   thead {
@@ -167,7 +167,7 @@ body.is-inside-submission-frame {
 
   tbody tr {
     &.file-upload-submission {
-      background: $ic-color-light;
+      background: $ic-color-surface;
       padding: 0;
       display: table-row;
     }
@@ -235,7 +235,7 @@ body.is-inside-submission-frame {
     }
 
     &.icon-clock {
-      color: $ic-color-dark;
+      color: $ic-color-text-strong;
     }
   }
 }

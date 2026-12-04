@@ -147,7 +147,7 @@ body.student-annotation-container .ic-Layout-contentMain {
 
   &:focus,
   &:hover {
-    background: var(--ic-brand-primary);
+    background: var(--ic-color-fill-primary, var(--ic-brand-primary));
     color: $ic-color-light;
   }
 
@@ -200,7 +200,7 @@ a.ef-file-preview-button, button.ef-file-preview-button div {
   outline: none;
   &:hover, &:focus {
     .ef-file-preview-arrow-link {
-      background: var(--ic-brand-primary);
+      background: var(--ic-color-fill-primary, var(--ic-brand-primary));
       border-color: var(--ic-brand-primary);
       color: $ic-color-light;
     }

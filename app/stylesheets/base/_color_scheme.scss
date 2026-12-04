@@ -1,0 +1,192 @@
+/*
+ * Copyright (C) 2026 - present Instructure, Inc.
+ *
+ * This file is part of Canvas.
+ *
+ * Canvas is free software: you can redistribute it and/or modify it under
+ * the terms of the GNU Affero General Public License as published by the Free
+ * Software Foundation, version 3 of the License.
+ *
+ * Canvas is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+ * A PARTICULAR PURPOSE. See the GNU Affero General Public License for more
+ * details.
+ *
+ * You should have received a copy of the GNU Affero General Public License along
+ * with this program. If not, see <http://www.gnu.org/licenses/>.
+ */
+
+// Colors named by role, so a page, or part of one, can switch palettes by
+// setting data-color-scheme. Use these instead of fixed colors in new styles.
+// See doc/dark_mode.md.
+//
+// The high contrast variants get their own values automatically: the light
+// palette uses Sass variables that already change with $use_high_contrast,
+// and the dark palette branches on it below.
+
+@mixin ic-light-color-scheme {
+  color-scheme: light;
+  --ic-color-surface: #{$ic-color-light};
+  --ic-color-surface-secondary: #{$ic-bg-light-neutral};
+  --ic-color-text: #{$ic-font-color-dark};
+  --ic-color-text-strong: #{$ic-color-dark};
+  // Not $ic-font-color--subdued: in high contrast that reads this variable.
+  @if $use_high_contrast {
+    --ic-color-text-muted: #{$ic-color-medium-darker};
+  } @else {
+    --ic-color-text-muted: var(--ic-brand-font-color-dark-lightened-15);
+  }
+  --ic-color-border: #{$tiara};
+}
+
+:root,
+[data-color-scheme="light"] {
+  @include ic-light-color-scheme;
+}
+
+// Dark palette. Canvas fixes these; schools can't change them. Contrast meets
+// WCAG AA here and AAA in the high contrast version.
+//
+// Some variables exist only in dark. Rules read them with the light color
+// they always had as the fallback, e.g. var(--ic-color-text-hint, #777), so
+// light pages don't change while the many slightly different light grays
+// are still around.
+$ic-dark-surface: #1B2330;
+$ic-dark-surface-secondary: #253443;
+$ic-dark-text: #FFFFFF;
+$ic-dark-text-muted: #C7CDD1;
+$ic-dark-text-hint: #9EA6AD;
+$ic-dark-border: #2E3E4E;
+$ic-dark-border-strong: #7D8A94;
+$ic-dark-code-text: #FF9EA1;
+$ic-dark-surface-hover: #22364A;
+$ic-dark-surface-selected: #284462;
+$ic-dark-button: #2E3E4E;
+$ic-dark-button-hover: #3A4C5E;
+$ic-dark-button-active: #24323F;
+
+// Status colors, as text and as tinted backgrounds. Each text color passes on
+// its own tint and on both surfaces. ui/shared/react/darkTheme.ts uses the
+// same colors for InstUI.
+$ic-dark-text-success: #51AE79;
+$ic-dark-text-danger: #F0777A;
+$ic-dark-text-alert: #DF8654;
+$ic-dark-tint-primary: #1B3450;
+$ic-dark-tint-success: #19352A;
+$ic-dark-tint-danger: #462528;
+$ic-dark-tint-alert: #43301F;
+
+// Canvas's default dark accents. Schools will set their own in their dark
+// theme (phase 3 of doc/dark_mode.md).
+$ic-dark-link: #64A6DA;
+$ic-dark-link-hover: #7FB5E0;
+$ic-dark-button-primary: #2B7ABC;
+$ic-dark-button-secondary: #4A5B68;
+
+@if $use_high_contrast {
+  $ic-dark-surface: #0B0F14;
+  $ic-dark-surface-secondary: #1A2128;
+  $ic-dark-text-muted: #D7DADE;
+  $ic-dark-text-hint: #C7CDD1;
+  $ic-dark-border: #8B969E;
+  $ic-dark-border-strong: #8B969E;
+  $ic-dark-surface-hover: #1F3550;
+  $ic-dark-surface-selected: #27466B;
+  $ic-dark-button: #1A2128;
+  $ic-dark-button-hover: #2E3E4E;
+  $ic-dark-button-active: #0B0F14;
+  $ic-dark-text-success: #6FBC90;
+  $ic-dark-text-danger: #F39294;
+  $ic-dark-text-alert: #E59B73;
+  $ic-dark-tint-primary: #13263A;
+  $ic-dark-tint-success: #0E231A;
+  $ic-dark-tint-danger: #301619;
+  $ic-dark-tint-alert: #2E1F12;
+  $ic-dark-link: #7DB8E8;
+  $ic-dark-link-hover: #A6CFF0;
+  $ic-dark-button-primary: #0A5A9E;
+  $ic-dark-button-secondary: #2E3E4E;
+}
+
+// Screens only: printing always uses the light palette.
+@media screen {
+  [data-color-scheme="dark"] {
+    color-scheme: dark;
+    --ic-color-surface: #{$ic-dark-surface};
+    --ic-color-surface-secondary: #{$ic-dark-surface-secondary};
+    --ic-color-text: #{$ic-dark-text};
+    --ic-color-text-strong: #{$ic-dark-text};
+    --ic-color-text-muted: #{$ic-dark-text-muted};
+    --ic-color-border: #{$ic-dark-border};
+
+    // Dark only: rules give the light color as the fallback.
+    // Body text, replacing the fixed dark grays (#333, #3d454c and others).
+    --ic-color-text-body: #{$ic-dark-text};
+    --ic-color-text-hint: #{$ic-dark-text-hint};
+    --ic-color-code-text: #{$ic-dark-code-text};
+    --ic-color-divider: #{$ic-dark-border};
+    --ic-color-surface-disabled: #{$ic-dark-surface-secondary};
+    --ic-color-surface-panel: #{$ic-dark-surface-secondary};
+    // White text shadows give an embossed look on light gray; in dark they
+    // only blur the text.
+    --ic-text-shadow-light: none;
+    // Fills that carry white text, where light uses the brand or link color.
+    --ic-color-fill-primary: #{$ic-dark-button-primary};
+    --ic-color-border-strong: #{$ic-dark-border-strong};
+    --ic-color-surface-hover: #{$ic-dark-surface-hover};
+    --ic-color-surface-selected: #{$ic-dark-surface-selected};
+    --ic-color-button-background: #{$ic-dark-button};
+    --ic-color-button-background-hover: #{$ic-dark-button-hover};
+    --ic-color-button-background-active: #{$ic-dark-button-active};
+    --ic-color-button-text: #{$ic-dark-text};
+    --ic-color-text-primary: #{$ic-dark-link};
+    --ic-color-text-success: #{$ic-dark-text-success};
+    --ic-color-text-danger: #{$ic-dark-text-danger};
+    --ic-color-text-alert: #{$ic-dark-text-alert};
+    --ic-color-tint-primary: #{$ic-dark-tint-primary};
+    --ic-color-tint-success: #{$ic-dark-tint-success};
+    --ic-color-tint-danger: #{$ic-dark-tint-danger};
+    --ic-color-tint-alert: #{$ic-dark-tint-alert};
+
+    // Brand variables load before this stylesheet, so these replace them.
+    // Most of Canvas's text uses the brand text color, which is fixed in dark.
+    --ic-brand-font-color-dark: #{$ic-dark-text};
+    --ic-brand-font-color-dark-lightened-15: #{$ic-dark-text-muted};
+    --ic-brand-font-color-dark-lightened-28: #{$ic-dark-text-hint};
+
+    // The derived shades are used for hover, focus and active states. Those
+    // move toward the text color, so in dark they're all lighter, including
+    // the ones named "darkened".
+    --ic-link-color: #{$ic-dark-link};
+    --ic-link-color-darkened-10: #{$ic-dark-link-hover};
+    --ic-link-color-lightened-10: #{$ic-dark-link-hover};
+    --ic-brand-primary: #{$ic-dark-link};
+    --ic-brand-primary-darkened-5: #{lighten($ic-dark-link, 5%)};
+    --ic-brand-primary-darkened-10: #{lighten($ic-dark-link, 10%)};
+    --ic-brand-primary-darkened-15: #{lighten($ic-dark-link, 15%)};
+    --ic-brand-primary-lightened-5: #{lighten($ic-dark-link, 5%)};
+    --ic-brand-primary-lightened-10: #{lighten($ic-dark-link, 10%)};
+    --ic-brand-primary-lightened-15: #{lighten($ic-dark-link, 15%)};
+    // The brand file defines the primary button as var(--ic-brand-primary),
+    // which is now a lighter text color, so pin the button to a color that
+    // keeps white text above 4.5:1.
+    --ic-brand-button--primary-bgd: #{$ic-dark-button-primary};
+    --ic-brand-button--secondary-bgd: #{$ic-dark-button-secondary};
+    --ic-brand-button--secondary-bgd-darkened-5: #{lighten($ic-dark-button-secondary, 5%)};
+    --ic-brand-button--secondary-bgd-darkened-15: #{lighten($ic-dark-button-secondary, 15%)};
+  }
+
+  // Some InstUI elements reset every property with `all: initial`, which
+  // resets color-scheme too, so native parts of them turn light. Keep the
+  // scheme they're in. (Emotion's classes start with css-.)
+  [data-color-scheme="dark"] [class*="css-"] {
+    color-scheme: inherit;
+  }
+
+  // FormFieldLayout's fieldset is one of those and sets no color after the
+  // reset, so its text is black. (Firefox's initial color is black in any
+  // scheme.)
+  [data-color-scheme="dark"] fieldset[class*="-formFieldLayout"] {
+    color: var(--ic-color-text);
+  }
+}

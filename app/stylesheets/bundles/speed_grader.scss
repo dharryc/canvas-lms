@@ -382,7 +382,7 @@ $icon-size: 1.4rem;
     padding: 8px;
     @include fontSize(14px);
     border-top: 1px dotted $ic-border-light;
-    background: $ic-color-light;
+    background: $ic-color-surface;
 
     &:first-of-type {
       border-top: none;
@@ -463,7 +463,7 @@ $icon-size: 1.4rem;
 
   .content_box {
     padding: $ic-sp*2;
-    background: $ic-color-light;
+    background: $ic-color-surface;
     border-bottom: 1px solid $gray-lighter;
   }
 
@@ -677,7 +677,7 @@ body .ui-state-active .ui-selectmenu-icon {
 
   .ui-state-hover {
     text-decoration: underline;
-    background-color: $ic-bg-light-neutral;
+    background-color: $ic-color-surface-secondary;
     border-bottom: 1px solid $ic-border-light;
   }
 }
@@ -916,7 +916,7 @@ body .ui-state-active .ui-selectmenu-icon {
     position: absolute;
     top: 0;
     width: 200px;
-    background-color: $ic-color-light;
+    background-color: $ic-color-surface;
     padding: 0;
     border-radius: 0;
 
@@ -937,12 +937,12 @@ body .ui-state-active .ui-selectmenu-icon {
         }
 
         &:hover {
-          background: $ic-bg-light-neutral;
+          background: $ic-color-surface-secondary;
           text-decoration: underline;
         }
 
         &.ui-state-focus {
-          background: $ic-bg-light-neutral;
+          background: $ic-color-surface-secondary;
         }
       }
     }
@@ -1074,7 +1074,7 @@ body .ui-state-active .ui-selectmenu-icon {
   }
 
   .turnitin_similarity_score {
-    color: $ic-color-dark;
+    color: $ic-color-text-strong;
   }
 }
 

@@ -116,7 +116,7 @@ $ic-wizard-color-dark-neutral: $ic-color-dark;
   @if $use_high_contrast {
     color: $ic-color-light;
     &:hover, &:focus, &.ic-wizard-box__content-trigger--active {
-      background-color: var(--ic-brand-primary);
+      background-color: var(--ic-color-fill-primary, var(--ic-brand-primary));
       color: canvas-light;
     }
   }
@@ -272,7 +272,7 @@ $ic-wizard-color-dark-neutral: $ic-color-dark;
     transform: translate3d(0,0,0);
   }
 
-  @if $use_high_contrast { background: $ic-color-light; }
+  @if $use_high_contrast { background: $ic-color-surface; }
   @else { background: rgba($ic-color-light, 0.9); }
 
   @include breakpoint(mini-tablet) {

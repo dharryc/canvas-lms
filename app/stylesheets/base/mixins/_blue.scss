@@ -18,7 +18,7 @@
 
 @mixin ui-widget-header-bg-and-text {
   border: 1px solid $ic-border-light;
-  background: $lightBackground;
+  background: $ic-color-surface-panel;
 }
 
 // mixin for easy retina background images

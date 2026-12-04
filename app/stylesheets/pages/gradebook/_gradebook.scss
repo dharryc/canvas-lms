@@ -214,7 +214,7 @@ $gradebook_cell_padding_top: 8px;
 }
 
 .slick-header-column {
-  background-color: $ic-bg-light-neutral;
+  background-color: $ic-color-surface-secondary;
   background-image: none;
   @include fontSize(12px);
   text-align: center;
@@ -318,7 +318,7 @@ $gradebook_cell_padding_top: 8px;
 }
 
 .odd .slick-cell {
-  background-color: $ic-bg-light-neutral;
+  background-color: $ic-color-surface-secondary;
 
   &.minimized {
     background-color: darken($ic-bg-light-neutral, 4%);
@@ -929,7 +929,7 @@ $gradebook_checkbox_size: 16px;
   line-height: 19px;
   color: $gradebook_letter-grade-font;
   .muted & {
-    @if $use_high_contrast { color: darken($ic-hint-text, 20%); }
+    @if $use_high_contrast { color: var(--ic-color-text-hint, #{darken($ic-color-medium, 20%)}); }
     @else { color: $ic-hint-text; }
   }
 

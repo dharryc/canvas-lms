@@ -38,7 +38,7 @@
 // If the prompt is not a clickable link, set $is-link: false
 @mixin accessibility-prompt($is-link: true) {
   padding: 4px 8px;
-  background: var(--ic-link-color);
+  background: var(--ic-color-fill-primary, var(--ic-link-color));
   background-clip: border-box;
   text-align: center;
   color: $ic-color-light;

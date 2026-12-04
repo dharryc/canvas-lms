@@ -229,6 +229,13 @@ module FeatureFlags
       context.feature_enabled?(:study_assist)
     end
 
+    # Users only see the dark mode setting at institutions that offer it.
+    def self.use_dark_mode_visible_on_hook(context)
+      return false unless context.is_a?(User)
+
+      !!Account.current_domain_root_account&.feature_enabled?(:dark_mode)
+    end
+
     # Private helper methods
 
     def self.shadow_flag_enabled?(context, flag_name)

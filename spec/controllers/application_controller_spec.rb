@@ -203,6 +203,22 @@ RSpec.describe ApplicationController do
           end
         end
 
+        context "color_scheme" do
+          before do
+            allow(Account).to receive(:current_domain_root_account).and_return(Account.default)
+            Account.default.enable_feature!(:dark_mode)
+          end
+
+          it "is light by default" do
+            expect(controller.js_env[:color_scheme]).to eql "light"
+          end
+
+          it "is dark when the user turned dark mode on" do
+            @user.enable_feature!(:use_dark_mode)
+            expect(controller.js_env[:color_scheme]).to eql "dark"
+          end
+        end
+
         context "group_information" do
           before do
             course_with_user("TeacherEnrollment", user: @user, active_all: true)

@@ -43,7 +43,7 @@
       padding:.2em .4em;
       line-height:1.5;
       zoom:1;
-      color: $ic-color-dark;
+      color: $ic-color-text-strong;
 
       .secondary {
         color: $ic-color-medium-lighter;
@@ -52,7 +52,7 @@
       &.ui-state-hover,
       &.ui-state-active,
       &.ui-state-focus {
-        background: var(--ic-brand-primary);
+        background: var(--ic-color-fill-primary, var(--ic-brand-primary));
         font-weight: normal;
         margin: -1px;
         color: white;

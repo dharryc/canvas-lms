@@ -411,7 +411,7 @@ table.summary {
   td,
   tbody th {
     border-bottom: 1px solid $ic-border-light;
-    background-color: $ic-color-light;
+    background-color: $ic-color-surface;
   }
   table.subtable {
     th,
@@ -524,7 +524,7 @@ span.hint {
 }
 
 .loading_image {
-  background-color: $ic-color-light;
+  background-color: $ic-color-surface;
 }
 
 // the body part here is to make this selector more specific than the atr-*** ones in g_util_fancy_links.scss so this overrides
@@ -700,7 +700,7 @@ $wizard-bg-color: $ic-color-dark;
         border-radius: 3px;
         &:hover {
           @if $use_high_contrast == false {
-            background-color: $ic-color-light;
+            background-color: $ic-color-surface;
           }
         }
         &.completed a {
@@ -713,7 +713,7 @@ $wizard-bg-color: $ic-color-dark;
               text-decoration: none;
             }
           } @else {
-            background-color: $ic-color-light;
+            background-color: $ic-color-surface;
           }
         }
         a[class*='icon-'],
@@ -958,7 +958,7 @@ $wizard-bg-color: $ic-color-dark;
         animation-name: icon-slide-up;
         animation-timing-function: $ic-transition;
         @if $use_high_contrast {
-          background: $ic-color-light;
+          background: $ic-color-surface;
           color: desaturate(darken($wizard-bg-color, 25), 2);
         } @else {
           background: rgba($ic-color-light, 0.85);

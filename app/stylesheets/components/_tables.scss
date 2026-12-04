@@ -169,7 +169,7 @@ $sp-table: $ic-sp + 2;
   }
 
   tr {
-    &.ic-Table__row--bg-neutral { background-color: $ic-bg-light-neutral; }
+    &.ic-Table__row--bg-neutral { background-color: $ic-color-surface-secondary; }
     &.ic-Table__row--bg-success { background-color: $ic-bg-light-success; }
     &.ic-Table__row--bg-alert { background-color: $ic-bg-light-alert; }
     &.ic-Table__row--bg-danger { background-color: $ic-bg-light-danger; }
@@ -216,7 +216,7 @@ $sp-table: $ic-sp + 2;
 
   &.ic-Table--striped {
     tbody {
-      tr:nth-child(odd) { background-color: $ic-bg-light-neutral; }
+      tr:nth-child(odd) { background-color: $ic-color-surface-secondary; }
     }
   }
 

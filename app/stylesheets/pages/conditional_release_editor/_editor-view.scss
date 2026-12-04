@@ -16,14 +16,14 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-$fg-color: $ic-color-dark;
+$fg-color: $ic-color-text-strong;
 
 body {
   margin: 0;
   font-size: $ic-font-size;
   font-family: $ic-font-family;
   color: $fg-color;
-  background: $ic-color-light;
+  background: $ic-color-surface;
 }
 
 .cr-editor {

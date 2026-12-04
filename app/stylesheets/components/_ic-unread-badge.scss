@@ -17,7 +17,7 @@
  */
 
 .ic-unread-badge {
-  background: var(--ic-brand-primary);
+  background: var(--ic-color-fill-primary, var(--ic-brand-primary));
   border-radius: 100px;
   overflow: hidden;
   display: inline-block;

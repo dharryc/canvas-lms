@@ -93,7 +93,7 @@
   height: 50%;
   width: 100%;
   border-radius: 20px;
-  background-color: $ic-color-medium-light;
+  background-color: $ic-color-surface-panel;
   overflow: hidden;
   @if $use_high_contrast { border: 1px solid $ic-color-medium-darker; }
 }
@@ -104,7 +104,7 @@
   flex-direction: row;
   justify-content: space-between;
   font-size: 14px;
-  color: $ic-color-dark;
+  color: $ic-color-text-strong;
   margin-#{direction(left)}: 4px;
   margin-bottom: 15px;
 }
@@ -218,7 +218,7 @@
   #{direction(right)}: 0px;
   top: 0px;
   transition: all .5s;
-  background: $ic-color-light;
+  background: $ic-color-surface;
 
   &.crs-student-details__hidden {
     #{direction(right)}: -365px;
@@ -250,7 +250,7 @@
   align-items: center;
   justify-content: space-around;
   border-bottom: 1px solid $ic-border-color;
-  background-color: $ic-color-medium-light;
+  background-color: $ic-color-surface-panel;
   padding: 17px 10px;
 }
 
@@ -264,7 +264,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: $ic-color-medium-light;
+  background-color: $ic-color-surface-panel;
 }
 
 .crs-student-details__score-content {
@@ -302,7 +302,7 @@
 }
 
 .crs-back-button {
-  background: $ic-color-light;
+  background: $ic-color-surface;
   border: none;
 }
 

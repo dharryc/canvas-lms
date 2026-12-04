@@ -57,7 +57,7 @@ $kyle-menu-border-radius: $baseBorderRadius;
   border-width: 0px $kyle-menu-carat-size+1px $kyle-menu-carat-size+1px;
   top: -$kyle-menu-carat-size - 1px;
   margin-left: -$kyle-menu-carat-size - 1px;
-  border-color: darken($ic-border-light, 3%) transparent;
+  border-color: darken($tiara, 3%) transparent;
 }
 .ui-menu-carat span {
   border-width: 0px $kyle-menu-carat-size $kyle-menu-carat-size;
@@ -84,7 +84,7 @@ $kyle-menu-border-radius: $baseBorderRadius;
   text-align: direction(left);
   border: 1px solid $ic-border-light;
   box-shadow: 0px 0px 6px rgba(black, 0.1);
-  background-color: $ic-color-light;
+  background-color: $ic-color-surface;
   font-weight: $ic-font-weight;
 
   a {

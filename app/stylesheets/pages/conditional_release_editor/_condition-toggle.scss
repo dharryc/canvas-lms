@@ -28,7 +28,7 @@ $disabled-text-color: $ic-color-medium;
   width: 24px;
   height: 24px;
   border: 1px solid $ic-border-color;
-  background: $ic-color-medium-light;
+  background: $ic-color-surface-panel;
   transition: .5s margin;
 
   .cr-condition-toggle__and & {

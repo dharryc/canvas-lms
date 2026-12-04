@@ -62,7 +62,7 @@ $conversations-headerHeightPhone: 210px;
 
 .conversations .panel {
   box-sizing: border-box;
-  background: $lightBackground;
+  background: $ic-color-surface-panel;
   border-bottom: 1px solid $ic-border-light;
   height: 112px;
   padding: $ic-sp;
@@ -254,7 +254,7 @@ $conversations-headerHeightPhone: 210px;
   .list-header {
     color: darken($ic-color-neutral, 50);
     padding: 3px 12px;
-    background: $lightBackground;
+    background: $ic-color-surface-panel;
     border-bottom: 1px solid $ic-border-light;
   }
 
@@ -270,7 +270,7 @@ $conversations-headerHeightPhone: 210px;
 
   // individual message container
   .messages > li {
-    background: $ic-color-light;
+    background: $ic-color-surface;
     box-sizing: border-box;
     cursor: pointer;
     height: 140px;
@@ -330,7 +330,7 @@ $conversations-headerHeightPhone: 210px;
     @include fontSize(14px);
     font-weight: bold;
     margin: 0;
-    color: $ic-color-dark;
+    color: $ic-color-text-strong;
   }
 
   .subject {
@@ -395,7 +395,7 @@ $conversations-headerHeightPhone: 210px;
       width: 16px;
       border-radius: 50%;
       box-shadow: none;
-      background: var(--ic-brand-primary);
+      background: var(--ic-color-fill-primary, var(--ic-brand-primary));
     }
 
     &.read {

@@ -155,7 +155,7 @@
   li[aria-selected=true] {
     border-radius: 5px;
     > .treeitem-heading {
-      background-color: var(--ic-brand-primary);
+      background-color: var(--ic-color-fill-primary, var(--ic-brand-primary));
       label, a {
         color: white;
       }

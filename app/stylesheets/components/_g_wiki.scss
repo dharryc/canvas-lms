@@ -35,8 +35,8 @@ $pages-border: 1px solid $ic-border-light;
 $pages-dashed-border: 1px dashed $ic-border-light;
 $pages-inner-border: 1px solid $ic-border-light;
 
-$index-background: $ic-color-light;
-$item-background: $lightBackground;
+$index-background: $ic-color-surface;
+$item-background: $ic-color-surface-panel;
 
 $shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
 $table-shadow: 0 1px 0 #dde0e4;
@@ -58,7 +58,7 @@ $revision-button-color: $ic-color-dark;
   background: white;
   height: 33px;
   max-width: $max_main_width;
-  border-color: darken($ic-border-color, 10);
+  border-color: darken($tiara, 10);
 }
 
 .pages.with-left-side .sticky-toolbar .sticky {
@@ -319,13 +319,13 @@ $revision-button-color: $ic-color-dark;
     font-size: 1.8em;
     font-weight: bold;
     margin: 0;
-    color: #666;
+    color: var(--ic-color-text-hint, #666);
   }
   .page-title {
     font-size: 2.5em;
     font-weight: 200;
     margin: 15px 0;
-    color: #666;
+    color: var(--ic-color-text-hint, #666);
   }
   .header-bar {
     .front-page.label {

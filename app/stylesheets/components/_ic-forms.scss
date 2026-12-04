@@ -190,7 +190,7 @@ $ic-Input-standard-height: 38px;
 
 @mixin high-contrast-focus {
   @if $use_high_contrast {
-    outline: 1px dotted $ic-color-dark;
+    outline: 1px dotted $ic-color-text-strong;
     outline-offset: -1px;
   }
 }
@@ -221,14 +221,14 @@ input[type="tel"], input[type="color"], .uneditable-input {
     border-style: solid;
     outline-color: transparent;
     outline-offset: -$ic-sp;
-    background: $ic-color-light;
+    background: $ic-color-surface;
     padding: 8px 12px;
 
     // Remove the webkit gloss in iOS
     appearance: none;
     -webkit-appearance: none;
 
-    @include ic-input-variant($ic-Input-border, var(--ic-brand-primary), var(--ic-brand-primary-lightened-15));
+    @include ic-input-variant(var(--ic-color-border-strong, #{$ic-Input-border}), var(--ic-brand-primary), var(--ic-brand-primary-lightened-15));
 
     @if $use_high_contrast {
       outline-style: dotted;
@@ -244,7 +244,7 @@ input[type="tel"], input[type="color"], .uneditable-input {
       @if $use_high_contrast {
         outline-width: 1px;
         outline-offset: -3px;
-        outline-color: $ic-color-dark;
+        outline-color: $ic-color-text-strong;
       }
       @else {
         outline-width: 2px;
@@ -263,7 +263,7 @@ input[type="tel"], input[type="color"], .uneditable-input {
     // Disabled state
     &[disabled], &[readonly] {
       cursor: not-allowed;
-      background-color: lighten($ic-color-neutral, 5%);
+      background-color: var(--ic-color-surface-disabled, #{lighten($ic-color-neutral, 5%)});
       opacity: 0.8;
     }
 
@@ -293,7 +293,7 @@ textarea.ic-Input {
 // So we add it back in with these hacks.
 
 @mixin add-arrow-for-webkit-and-ie-edge($bg-position-x) {
-  background-color: $ic-color-light;
+  background-color: $ic-color-surface;
   background-image: url("/images/forms/ic-icon-arrow-down.svg");
   background-repeat: no-repeat;
   background-size: 10px 5.667px;
@@ -629,7 +629,7 @@ form.ic-Form-group { margin: 0; }
       top: 5px; #{direction(left)}: 0;
       width: 16px; height: 16px;
       border-radius: 100%;
-      background: $ic-color-light;
+      background: $ic-color-surface;
       border: 1px solid $ic-Input-border;
       outline: 2px solid transparent;
       outline-offset: -2px;
@@ -689,7 +689,7 @@ form.ic-Form-group { margin: 0; }
     .ic-Label {
       transition: all 0.2s;
       padding: 0.5rem;
-      background-color: $ic-color-light;
+      background-color: $ic-color-surface;
       border: 2px solid transparent;
       border-radius: $borderRadius;
       color: $ic-font-color-dark;
@@ -720,7 +720,7 @@ form.ic-Form-group { margin: 0; }
         ~ .ic-Label {
 
           @if $use_high_contrast {
-            outline: 1px dotted $ic-color-dark;
+            outline: 1px dotted $ic-color-text-strong;
             outline-offset: -5px;
           }
           @else {
@@ -874,7 +874,7 @@ form.ic-Form-group { margin: 0; }
   .ic-Input-group__add-on,
   .ic-Label {
     height: $ic-Input-standard-height;
-    background: $ic-color-light;
+    background: $ic-color-surface;
     border: 1px solid $ic-Input-border;
     display: flex;
     align-items: center;
@@ -910,7 +910,7 @@ form.ic-Form-group { margin: 0; }
     &:focus {
       border-color: var(--ic-brand-primary);
     }
-    &[disabled], &[readonly] { background-color: lighten($ic-color-neutral, 5%); }
+    &[disabled], &[readonly] { background-color: var(--ic-color-surface-disabled, #{lighten($ic-color-neutral, 5%)}); }
     &::placeholder {
       color: $ic-font-color--subdued;
       opacity: .8;

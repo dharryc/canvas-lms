@@ -2132,6 +2132,10 @@ class User < ApplicationRecord
     !!feature_enabled?(:use_dyslexic_font)
   end
 
+  def prefers_dark_mode?
+    !!feature_enabled?(:use_dark_mode)
+  end
+
   # the logic here is copied from feature_flags_controller#index
   # we don't want to add use_dyslexic_font to ENV if
   # the flag is off/locked at site admin

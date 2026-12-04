@@ -49,7 +49,7 @@
       }
       &.ui-state-hover,
       &:hover {
-        background: $ic-color-light;
+        background: $ic-color-surface;
         border-color: $ic-border-light;
         a {
           color: $ic-font-color-dark;
@@ -63,7 +63,7 @@
       &.ui-state-focus.ui-tabs-active {
         outline: none;
         border-color: $ic-border-light;
-        background: $ic-color-light;
+        background: $ic-color-surface;
         a {
           @if $use_high_contrast { @include ic-focus-variant(var(--ic-link-color), -4px); }
           @else {
@@ -76,7 +76,7 @@
       &.ui-tabs-active.ui-state-hover,
       &.ui-tabs-active:hover {
         border-color: $ic-border-light;
-        background: $ic-color-light;
+        background: $ic-color-surface;
         a {
           @if $use_high_contrast { text-decoration: none; }
 

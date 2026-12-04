@@ -106,14 +106,14 @@
   }
 
   a.active {
-    border-#{direction(left)}: 2px solid $ic-color-dark;
+    border-#{direction(left)}: 2px solid var(--ic-color-text-strong);
     border-radius: 0px;
     font-weight: bold;
-    color: $ic-color-dark;
+    color: var(--ic-color-text-strong);
     padding-#{direction(left)}: ($ic-sp * 0.5 - 2);
 
     .nav-badge {
-      background: $ic-color-light;
+      background: var(--ic-color-surface);
       color: var(--ic-brand-primary);
     }
   }

@@ -113,7 +113,7 @@
       border-top-#{direction(right)}-radius: $baseBorderRadius;
       display: flex;
       align-items: center;
-      background: $ic-color-light;
+      background: $ic-color-surface;
       border-bottom: 1px solid $ic-border-light;
       + .ReactModal__Body,
       + * > .ReactModal__Body:first-child {
@@ -133,7 +133,7 @@
 
     .ReactModal__Body {
       padding: $ic-sp;
-      background: $ic-color-light;
+      background: $ic-color-surface;
       border-top-#{direction(left)}-radius: $baseBorderRadius;
       border-top-#{direction(right)}-radius: $baseBorderRadius;
       @include breakpoint(desktop) { padding: $ic-sp*1.5; }
@@ -148,7 +148,7 @@
       @include ReactModalPadding;
       border-bottom-#{direction(left)}-radius: $baseBorderRadius;
       border-bottom-#{direction(right)}-radius: $baseBorderRadius;
-      background: $ic-bg-light-neutral;
+      background: $ic-color-surface-secondary;
       border-top: 1px solid $ic-border-light;
       @include breakpoint(mini-tablet) {
         display: flex;

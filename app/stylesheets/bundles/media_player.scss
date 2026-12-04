@@ -23,7 +23,7 @@
 }
 
 .audio-player {
-  background-color: $lightBackground;
+  background-color: $ic-color-surface-panel;
   background-repeat: no-repeat;
   background-position: 50% 30%;
   background-image: url('/images/mimeClassIcons/audio.svg');
@@ -31,7 +31,7 @@
 }
 
 .video-player {
-  background-color: $lightBackground;
+  background-color: $ic-color-surface-panel;
 }
 
 .screenreader-only {

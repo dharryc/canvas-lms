@@ -23,7 +23,7 @@ $layout-modal-font-color:           $ic-font-color-dark;
 
 body {
   min-height: 100vh;
-  background: $ic-color-light;
+  background: var(--ic-color-surface);
   font-weight: 300;
 
   &.no-headers, &.embedded {

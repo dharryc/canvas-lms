@@ -79,7 +79,7 @@ $responsive-font: clamp(0.6rem, 1.5vw, 1rem);
     border-#{direction(left)}: 0;
   }
   .course-list-table-row:hover {
-    background-color: $lightBackground;
+    background-color: $ic-color-surface-panel;
   }
 
   th {

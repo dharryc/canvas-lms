@@ -145,7 +145,7 @@ ul.ac-token-list, ul.ac-result-list {
   &:hover {
     background: #bccef4;
     @if $use-high-contrast {
-      background: $ic-color-light;
+      background: $ic-color-surface;
     }
     border-color: #6f94e6;
   }
@@ -171,7 +171,7 @@ ul.ac-token-list, ul.ac-result-list {
 // to a new conversation
 i[class*=icon-].icon-messageRecipient--cancel {
   &:before {
-    background: var(--ic-brand-primary);
+    background: var(--ic-color-fill-primary, var(--ic-brand-primary));
     border-radius: 10px;
     padding: 2px;
     @include fontSize(9px);

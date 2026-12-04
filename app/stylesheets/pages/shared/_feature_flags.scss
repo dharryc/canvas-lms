@@ -145,7 +145,7 @@ $switch-text: rgba($ic-color-light, 0.8);
       border-radius: 20px;
     }
     &.ui-state-active {
-      background-color: $ic-color-light;
+      background-color: $ic-color-surface;
       color: $switch-background;
       border-color: $switch-background;
       box-shadow: 0 3px 6px rgba(black, 0.3);
@@ -161,7 +161,7 @@ $switch-text: rgba($ic-color-light, 0.8);
       background-color: $switch-background-disabled;
       border-color: $switch-background-disabled;
       &.ui-state-active {
-        background-color: $ic-color-light;
+        background-color: $ic-color-surface;
         color: $switch-background-disabled;
         box-shadow: none;
       }
@@ -171,7 +171,7 @@ $switch-text: rgba($ic-color-light, 0.8);
       color: white;
       background-color: $switch-background;
       &.ui-state-active {
-        background-color: $ic-color-light;
+        background-color: $ic-color-surface;
         color: $ic-font-color-dark;
       }
     }

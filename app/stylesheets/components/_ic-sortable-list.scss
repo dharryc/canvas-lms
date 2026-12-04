@@ -29,7 +29,7 @@
   padding: $ic-sp * 0.75;
   border: 1px solid $ic-border-light;
   border-bottom: none;
-  background-color: $ic-color-light;
+  background-color: $ic-color-surface;
 
   &:first-of-type {
     border-top-#{direction(left)}-radius: $borderRadius;

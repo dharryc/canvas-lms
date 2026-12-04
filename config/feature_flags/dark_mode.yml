@@ -1,0 +1,25 @@
+---
+# Dark mode is in development. See doc/dark_mode.md for the plan.
+
+dark_mode:
+  type: setting
+  state: hidden
+  display_name: Dark Mode
+  description: |-
+    Lets users switch Canvas to dark colors. Still in development: turning it on
+    adds a Dark Mode UI setting for users, but only the main parts of Canvas are
+    dark so far, and dark themes can't be built yet.
+  applies_to: RootAccount
+  environments:
+    development:
+      state: allowed_on
+
+use_dark_mode:
+  type: setting
+  state: allowed
+  display_name: Dark Mode UI
+  description: |-
+    Shows Canvas in dark colors. Content that hasn't been checked for dark mode
+    is still shown in light colors.
+  applies_to: User
+  visible_on: use_dark_mode_visible_on_hook

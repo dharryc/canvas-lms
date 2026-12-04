@@ -47,7 +47,7 @@ $listViewHeaderBackgroundLight: $ic-bg-light-neutral;
 
   /*== Assignment groups ==*/
   .assignment_group {
-    background: $lightBackground;
+    background: $ic-color-surface-panel;
     border: 1px solid $ic-border-light;
     margin-bottom: 16px;
   }
@@ -76,7 +76,7 @@ $listViewHeaderBackgroundLight: $ic-bg-light-neutral;
   }
 
   .data, .cell {
-    border-bottom: 1px solid lighten($borderColor, 22%);
+    border-bottom: 1px solid lighten($tiara, 22%);
     border-top: 1px solid white;
     display: table-cell;
     padding: 4px 0;

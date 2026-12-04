@@ -101,7 +101,7 @@
     cursor: pointer;
     line-height: 22px;
     position: relative;
-    &:hover { background: $lightBackground; }
+    &:hover { background: $ic-color-surface-panel; }
   }
   .context-list-toggle-box {
     @include ic-focus-base;

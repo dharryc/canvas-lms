@@ -57,7 +57,7 @@ a.x-close-link {
   @include fontSize(20px);
   font-weight: bold;
   line-height: 13.5px;
-  text-shadow: 0 1px 0 white;
+  text-shadow: var(--ic-text-shadow-light, 0 1px 0 white);
   text-decoration: none;
   opacity: 0.25;
   &:hover, &:focus {

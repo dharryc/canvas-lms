@@ -25,14 +25,14 @@ legend {
   margin-bottom: $baseLineHeight;
   @include fontSize($baseFontSize * 1.5);
   line-height: $baseLineHeight * 2;
-  color: $grayDark;
+  color: var(--ic-color-text-body, #{$grayDark});
   border: 0;
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid var(--ic-color-divider, #e5e5e5);
 
   // Small
   small {
     @include fontSize($baseLineHeight * .75);
-    color: $grayLight;
+    color: var(--ic-color-text-hint, #{$grayLight});
   }
 }
 
@@ -198,8 +198,8 @@ input[type="checkbox"]:focus {
 // Make uneditable inputs look inactive
 .uneditable-input,
 .uneditable-textarea {
-  color: $grayLight;
-  background-color: darken($inputBackground, 1%);
+  color: var(--ic-color-text-hint, #{$grayLight});
+  background-color: var(--ic-color-surface-disabled, #{darken($white, 1%)});
   border-color: $inputBorder;
   @include box-shadow(inset 0 1px 2px rgba(0,0,0,.025));
   cursor: not-allowed;
@@ -401,7 +401,7 @@ This is the standard form actions button bar at the bottom of every content form
 }
 
 .sticky-footer {
-  background: #F2F4F4;
+  background: $ic-color-surface-secondary;
   position: sticky;
   z-index: 999;
   right: 0;
@@ -412,7 +412,7 @@ This is the standard form actions button bar at the bottom of every content form
 .form-actions-sticky-footer {
   text-align: direction(right);
   padding: 10px 10px 11px;
-  border-top: 1px solid #E8EAEC;
+  border-top: 1px solid $ic-border-color;
   @include clearfix(); // Adding clearfix to allow for .pull-right button containers
 }
 

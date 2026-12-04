@@ -133,6 +133,22 @@ If you need to change a button's size, you can do so by adding the appropriate c
 .btn,       // <-- deprecated- do not use
 .Button {
   @include canvas-button($ic-color-medium-light, $ic-color-dark, true);
+
+  // canvas-button computes its shades with Sass, so it can't take CSS
+  // variables. These repeat its light colors as fallbacks, and the dark
+  // palette (base/color_scheme) sets the variables.
+  background: var(--ic-color-button-background, #{$ic-color-medium-light});
+  color: var(--ic-color-button-text, #{$ic-color-dark});
+  &:focus { color: var(--ic-color-button-text, #{$ic-color-dark}); }
+  @if not $use_high_contrast {
+    &:hover,
+    &:hover.ui-state-hover {
+      background: var(--ic-color-button-background-hover, #{darken($ic-color-medium-light, 5)});
+      color: var(--ic-color-button-text, #{$ic-color-dark});
+    }
+  }
+  &:active { background: var(--ic-color-button-background-active, #{darken($ic-color-medium-light, 8%)}); }
+
   border-radius: $baseBorderRadius;
   transition: background-color 0.2s ease-in-out;
   display: inline-block;
@@ -338,7 +354,7 @@ input[type="button"] {
   display: block;
   text-align: direction(left);
   border-bottom: 1px solid $ic-border-color;
-  color: $ic-color-dark;
+  color: $ic-color-text-strong;
   padding: $ic-sp;
 }
 

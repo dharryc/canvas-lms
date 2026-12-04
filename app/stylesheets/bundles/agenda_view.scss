@@ -60,7 +60,7 @@
   padding: $ic-sp*0.5;
 
   &.agenda-today {
-    background: $ic-color-medium-light;
+    background: $ic-color-surface-panel;
   }
 
   .agenda-date {
@@ -233,7 +233,7 @@ span.agendaView--no-assignments {
 
     .fc-event {
       white-space: nowrap;
-      background-color: $ic-color-light;
+      background-color: $ic-color-surface;
     }
 
     .calendar-nowline {
@@ -257,7 +257,7 @@ span.agendaView--no-assignments {
     }
 
     .fc-today {
-      background: $ic-color-medium-light;
+      background: $ic-color-surface-panel;
       @if $use_high_contrast {
         font-weight: bold;
         text-decoration: underline;
@@ -272,7 +272,7 @@ span.agendaView--no-assignments {
   }
 
   .fc-event {
-    background-color: $ic-color-light;
+    background-color: $ic-color-surface;
     line-height: 1.3;
     padding: $ic-sp*0.25;
     i {
@@ -353,7 +353,7 @@ span.agendaView--no-assignments {
 #undated-events {
   display: none;
   .event {
-    background-color: $ic-color-light;
+    background-color: $ic-color-surface;
     line-height: $ic-line-height;
     padding: 0;
     border: none;
