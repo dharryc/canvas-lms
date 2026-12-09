@@ -64,6 +64,10 @@ $ic-dark-surface-selected: #284462;
 $ic-dark-button: #2E3E4E;
 $ic-dark-button-hover: #3A4C5E;
 $ic-dark-button-active: #24323F;
+// Behind dialogs. Light washes the page out with white; dark dims it.
+// ui/shared/react/darkTheme.ts uses the same color (grey100100op75) for
+// InstUI's modals.
+$ic-dark-overlay: rgba(#0B0F14, 0.75);
 
 // Status colors, as text and as tinted backgrounds. Each text color passes on
 // its own tint and on both surfaces. ui/shared/react/darkTheme.ts uses the
@@ -95,6 +99,7 @@ $ic-dark-button-secondary: #4A5B68;
   $ic-dark-button: #1A2128;
   $ic-dark-button-hover: #2E3E4E;
   $ic-dark-button-active: #0B0F14;
+  $ic-dark-overlay: rgba(#000000, 0.75);
   $ic-dark-text-success: #6FBC90;
   $ic-dark-text-danger: #F39294;
   $ic-dark-text-alert: #E59B73;
@@ -147,6 +152,12 @@ $ic-dark-button-secondary: #4A5B68;
     --ic-color-tint-success: #{$ic-dark-tint-success};
     --ic-color-tint-danger: #{$ic-dark-tint-danger};
     --ic-color-tint-alert: #{$ic-dark-tint-alert};
+    --ic-color-overlay: #{$ic-dark-overlay};
+    // Dialogs get a border, as InstUI's modals have, because their shadow
+    // doesn't show against the dimmed page.
+    --ic-dialog-border: 1px solid #{$ic-dark-border-strong};
+    // Turns icons drawn as black images white.
+    --ic-black-icon-filter: invert(1);
 
     // Brand variables load before this stylesheet, so these replace them.
     // Most of Canvas's text uses the brand text color, which is fixed in dark.

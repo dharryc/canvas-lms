@@ -317,8 +317,8 @@
         width: $ic-sp;
         background: linear-gradient(
           to direction(right),
-          rgba(255, 255, 255, 0) 0%,
-          rgba(255, 255, 255, 1) 80%
+          transparent 0%,
+          #{$ic-color-surface} 80%
         );
       }
     }
@@ -330,8 +330,8 @@
         width: $ic-sp * 2.5;
         background: linear-gradient(
           to direction(right),
-          rgba(255, 255, 255, 0) 0%,
-          rgba(255, 255, 255, 1) 50%
+          transparent 0%,
+          #{$ic-color-surface} 50%
         );
       }
     }

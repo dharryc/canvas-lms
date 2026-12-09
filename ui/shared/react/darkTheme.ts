@@ -29,6 +29,7 @@
 // theme, and AAA in the high contrast version.
 
 import type {ThemeOrOverride} from '@instructure/emotion/types/EmotionTypes'
+import {contrast, lighten} from '@instructure/ui-color-utils'
 
 type Contrasts = Record<string, string>
 
@@ -162,6 +163,10 @@ function getUIColors(c: Contrasts) {
 // color, which works only on a light page: outline primary buttons use the
 // darkened button fill as their text, and links darken on hover. In dark they
 // use the link colors instead.
+//
+// Mask, the backdrop behind modals, is always 75% white rather than a theme
+// color, which turns a dark page light gray. In dark it dims the page instead,
+// as --ic-color-overlay does for jQuery UI dialogs.
 function getComponentOverrides(contrasts: Contrasts, brand: Record<string, string>) {
   return {
     BaseButton: {
@@ -172,7 +177,26 @@ function getComponentOverrides(contrasts: Contrasts, brand: Record<string, strin
     Link: {
       hoverColor: contrasts.blue5782,
     },
+    Mask: {
+      background: contrasts.grey100100op75,
+    },
   }
+}
+
+/**
+ * Lightens a color picked for light pages, such as a course color, until it
+ * can be read as text on the dark page. Use it only for text: the same colors
+ * also fill areas under white text, which needs them dark.
+ * (User#apply_contrast darkens course colors for light high contrast.)
+ */
+export function readableOnDark(color: string, highContrast: boolean): string {
+  const page = highContrast ? darkHighContrastContrasts.white1010 : darkContrasts.white1010
+  const minimum = highContrast ? 7 : 4.5
+  let readable = color
+  for (let percent = 5; contrast(readable, page) < minimum && percent <= 100; percent += 5) {
+    readable = lighten(color, percent)
+  }
+  return readable
 }
 
 type ThemeParts = {colors?: Record<string, unknown>; componentOverrides?: Record<string, object>}
@@ -201,6 +225,7 @@ export function applyDarkColorScheme(
       ...componentOverrides,
       BaseButton: {...componentOverrides.BaseButton, ...overrides.BaseButton},
       Link: {...componentOverrides.Link, ...overrides.Link},
+      Mask: {...componentOverrides.Mask, ...overrides.Mask},
     },
   } as ThemeOrOverride
 }

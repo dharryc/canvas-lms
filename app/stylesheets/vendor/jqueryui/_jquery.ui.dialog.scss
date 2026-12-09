@@ -51,6 +51,7 @@
       transition: opacity 0.2s;
       background: url(/images/icon-x-black.svg) 50% 50% no-repeat;
       background-size: 12px;
+      filter: var(--ic-black-icon-filter, none);
       opacity: 0.6;
       margin: 0;
       width: 24px;
@@ -82,7 +83,7 @@
 }
 
 .ui-dialog.ui-widget-content {
-  border: none;
+  border: var(--ic-dialog-border, none);
   box-shadow: 0 1px 4px 1px rgba($ic-color-dark, 0.95);
 }
 
@@ -95,7 +96,7 @@
 
 .ui-datepicker .ui-datepicker-time,
 .ui-dialog .ui-dialog-buttonpane {
-  background-color: lighten($ic-color-neutral, 5%);
+  background-color: var(--ic-color-surface-panel, #{lighten($ic-color-neutral, 5%)});
   border-top: 1px solid $ic-border-light;
 }
 

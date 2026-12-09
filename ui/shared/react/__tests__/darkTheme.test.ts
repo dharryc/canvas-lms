@@ -17,12 +17,14 @@
  */
 
 import {canvas} from '@instructure/ui-themes'
+import {contrast} from '@instructure/ui-color-utils'
 import {
   applyDarkColorScheme,
   darkBrandVariables,
   darkContrasts,
   darkHighContrastBrandVariables,
   darkHighContrastContrasts,
+  readableOnDark,
 } from '../darkTheme'
 
 // The parts of a theme these tests read.
@@ -80,10 +82,37 @@ describe('applyDarkColorScheme', () => {
     expect(theme.componentOverrides.Link.hoverColor).toBe(darkContrasts.blue5782)
   })
 
+  it('dims the page behind modals instead of washing it out', () => {
+    expect((applyDarkColorScheme(canvas, false) as TestTheme).componentOverrides.Mask).toEqual({
+      background: darkContrasts.grey100100op75,
+    })
+    expect((applyDarkColorScheme(canvas, true) as TestTheme).componentOverrides.Mask).toEqual({
+      background: darkHighContrastContrasts.grey100100op75,
+    })
+  })
+
   it('keeps component overrides the theme already has', () => {
     const themed = {...canvas, componentOverrides: {BaseButton: {borderRadius: '2rem'}, Tag: {}}}
     const theme = applyDarkColorScheme(themed, false) as TestTheme
     expect(theme.componentOverrides.BaseButton.borderRadius).toBe('2rem')
     expect(theme.componentOverrides.Tag).toEqual({})
+  })
+})
+
+describe('readableOnDark', () => {
+  const ratio = (a: string, b: string) => contrast(a, b)
+
+  it('lightens a dark color until it passes on the dark page', () => {
+    const color = readableOnDark('#2D3B45', false)
+    expect(ratio(color, darkContrasts.white1010)).toBeGreaterThanOrEqual(4.5)
+  })
+
+  it('needs 7:1 in high contrast', () => {
+    const color = readableOnDark('#2D3B45', true)
+    expect(ratio(color, darkHighContrastContrasts.white1010)).toBeGreaterThanOrEqual(7)
+  })
+
+  it('leaves colors that already pass alone', () => {
+    expect(readableOnDark('#FFD700', false)).toBe('#FFD700')
   })
 })

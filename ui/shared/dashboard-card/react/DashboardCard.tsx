@@ -29,6 +29,7 @@ import CourseActivitySummaryStore from './CourseActivitySummaryStore'
 import DashboardCardAction from './DashboardCardAction'
 import DashboardCardMenu from './DashboardCardMenu'
 import PublishButton from './PublishButton'
+import {readableOnDark} from '@canvas/react/darkTheme'
 
 const I18n = createI18nScope('dashcards')
 
@@ -335,7 +336,16 @@ export const DashboardCard = ({
               title={originalName}
               data-testid="dashboard-card-title"
             >
-              <span style={{color: backgroundColor}}>{nicknameInfo.nickname}</span>
+              <span
+                style={{
+                  color:
+                    ENV.color_scheme === 'dark'
+                      ? readableOnDark(backgroundColor, Boolean(ENV.use_high_contrast))
+                      : backgroundColor,
+                }}
+              >
+                {nicknameInfo.nickname}
+              </span>
             </CardHeading>
             <div className="ic-DashboardCard__header-subtitle ellipsis" title={courseCode}>
               {courseCode}

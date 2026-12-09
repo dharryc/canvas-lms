@@ -288,7 +288,9 @@ Design:
     `[data-color-scheme="dark"]` the dark ones.
   - The rest exist only in dark: body text (`--ic-color-text-body`), hint text,
     strong borders, dividers, hover, selected, panel and disabled surfaces,
-    the primary fill, button colors, status text and tints, and
+    the primary fill, button colors, status text and tints, the dialog
+    backdrop (`--ic-color-overlay`), `--ic-dialog-border`,
+    `--ic-black-icon-filter` (turns black image icons white) and
     `--ic-text-shadow-light`. Rules read them with the light color they always
     had as the fallback, for example `var(--ic-color-text-hint, #777)`. Light
     pages render exactly as before, even where several slightly different
@@ -355,7 +357,8 @@ Design:
   `colors.contrasts` shade a dark value with the same role, recomputes
   `colors.ui`, sets the dark brand keys, and overrides the two places where
   the canvas theme darkens a brand color (outline primary buttons and link
-  hover). Its base colors are the ones in `_color_scheme.scss` and must stay
+  hover). It also overrides `Mask`, the backdrop behind modals, which InstUI
+  fixes at 75% white whatever the theme. Its base colors are the ones in `_color_scheme.scss` and must stay
   in step with them.
 - `getStableTheme` in `ui/shared/react/index.tsx` applies it when
   `ENV.color_scheme` is `"dark"`, with the high contrast palette when

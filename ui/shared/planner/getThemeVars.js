@@ -19,6 +19,7 @@
 import {canvas, canvasHighContrast} from '@instructure/ui-themes'
 import {cloneDeep} from 'es-toolkit/compat'
 import {getTypography} from '@instructure/platform-instui-bindings'
+import {applyDarkColorScheme} from '@canvas/react/darkTheme'
 
 // In case we are running a test and there is absolutely no theme data available
 // (happens often)
@@ -43,7 +44,12 @@ function getThemeVars() {
     !useHighContrast && typeof window !== 'undefined'
       ? window.CANVAS_ACTIVE_BRAND_VARIABLES || {}
       : {}
-  const variables = {...cloneDeep(theme || fallback), ...brandVars}
+  let variables = {...cloneDeep(theme || fallback), ...brandVars}
+  // The planner styles itself from these variables rather than the theme
+  // provider, so it needs the dark palette here too. See doc/dark_mode.md.
+  if (typeof window !== 'undefined' && window.ENV?.color_scheme === 'dark') {
+    variables = applyDarkColorScheme(variables, Boolean(useHighContrast))
+  }
   variables.typography = {
     ...variables.typography,
     ...getTypography(
