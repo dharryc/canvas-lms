@@ -775,7 +775,7 @@ form.ic-Form-group { margin: 0; }
       top: 5px; #{direction(left)}: 0;
       width: 16px; height: 16px;
       border-radius: $baseBorderRadius;
-      background: url("/images/forms/ic-checkbox-bg.svg") no-repeat center bottom $ic-color-light;
+      background: url("/images/forms/ic-checkbox-bg.svg") no-repeat center bottom $ic-color-surface;
       background-size: 16px 48px;
       border: 1px solid $ic-Input-border;
       outline: 2px solid transparent;
@@ -813,14 +813,15 @@ form.ic-Form-group { margin: 0; }
     &:checked {
       ~ .ic-Label {
         &:before {
-          background-color: var(--ic-brand-font-color-dark);
+          // The checkmark is white, so the fill can't be the text color in dark.
+          background-color: var(--ic-color-fill-primary, var(--ic-brand-font-color-dark));
           background-position: center -1px;
-          border-color: var(--ic-brand-font-color-dark);
+          border-color: var(--ic-color-fill-primary, var(--ic-brand-font-color-dark));
         }
       }
       &:focus {
         ~ .ic-Label:before {
-          border-color: var(--ic-brand-font-color-dark);
+          border-color: var(--ic-color-fill-primary, var(--ic-brand-font-color-dark));
         }
       }
     }

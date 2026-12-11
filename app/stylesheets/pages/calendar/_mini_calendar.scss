@@ -26,13 +26,13 @@ $kyle-blue: #0081e3;
 }
 
 #minical {
-  color: #666;
-  background-color: #f4f4f4;
+  color: var(--ic-color-text-muted, #666);
+  background-color: var(--ic-color-surface-secondary, #f4f4f4);
   text-shadow: var(--ic-text-shadow-light, 0px 1px 1px white);
   .fc-header {
-    @include vertical-gradient(#b6b6b6, #999999);
-    border-top: 1px solid #999999;
-    border-bottom: 1px solid #6e6e70;
+    background-image: linear-gradient(var(--ic-color-surface-panel, #b6b6b6), var(--ic-color-surface-panel, #999999));
+    border-top: 1px solid var(--ic-color-border-strong, #999999);
+    border-bottom: 1px solid var(--ic-color-border-strong, #6e6e70);
     color: white;
     text-shadow: 0px 1px 1px rgba(0, 0, 0, 0.4);
     user-select: none;
@@ -63,14 +63,14 @@ $kyle-blue: #0081e3;
   }
   .fc-widget-header {
     border: none;
-    border-bottom: 1px solid #bbbbbb;
+    border-bottom: 1px solid var(--ic-color-border-strong, #bbbbbb);
     @include fontSize(10px);
     line-height: 20px;
     &.fc-first {
-      border-#{direction(left)}: 1px solid #bbbbbb;
+      border-#{direction(left)}: 1px solid var(--ic-color-border-strong, #bbbbbb);
     }
     &.fc-last {
-      border-#{direction(right)}: 1px solid #bbbbbb;
+      border-#{direction(right)}: 1px solid var(--ic-color-border-strong, #bbbbbb);
     }
   }
   .fc-toolbar .fc-button .fc-icon:after {
@@ -102,19 +102,19 @@ $kyle-blue: #0081e3;
     }
   }
   .fc-widget-content {
-    @include vertical-gradient(#f0f0f0, #dcdddf);
+    background-image: linear-gradient(var(--ic-color-surface-secondary, #f0f0f0), var(--ic-color-surface-secondary, #dcdddf));
     position: relative;
-    color: #333;
+    color: var(--ic-color-text-body, #333);
     cursor: pointer;
   }
   .slot-available {
-    background: white;
+    background: $ic-color-surface;
     color: var(--ic-brand-primary);
   }
   .fc-other-month {
     color: $ic-hint-text;
     opacity: 1;
-    @include vertical-gradient(#f6f6f6, #ebecec);
+    background-image: linear-gradient(var(--ic-color-surface, #f6f6f6), var(--ic-color-surface, #ebecec));
   }
   .fc-state-highlight {
     &.event .fc-day-content {

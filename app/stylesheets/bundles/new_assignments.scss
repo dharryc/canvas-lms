@@ -350,3 +350,17 @@ form[data-view='edit-assignment'] {
   @include fontSize(11px);
   line-height: 12px;
 }
+
+// "Show by Date / Show by Type": InstUI's toggle draws a filled button only
+// for the selected option, so the other one reads as plain text. Give it a
+// button's outline and background so both look clickable.
+label:has(input[name="show_by"]:not(:checked)) {
+  border: 1px solid var(--ic-color-border-strong, #{$ic-border-color});
+  border-radius: 0.25rem;
+  background: var(--ic-color-button-background, #{$ic-color-light});
+  color: $ic-font-color-dark;
+  cursor: pointer;
+  &:hover {
+    background: var(--ic-color-button-background-hover, #{$ic-bg-light-neutral});
+  }
+}

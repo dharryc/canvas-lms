@@ -29,6 +29,7 @@ import {Tooltip} from '@instructure/ui-tooltip'
 import {Checkbox} from '@instructure/ui-checkbox'
 import {IconButton} from '@instructure/ui-buttons'
 import {IconInfoLine} from '@instructure/ui-icons'
+import {darkContrasts} from '@canvas/react/darkTheme'
 
 const I18n = createI18nScope('ProfileTray')
 
@@ -38,7 +39,7 @@ const I18n = createI18nScope('ProfileTray')
 // theme.
 const hcmColors = canvasHighContrast?.colors
 
-const checkboxThemeOverrides = {
+const lightCheckboxThemeOverrides = {
   color: hcmColors?.contrasts?.grey1111,
   toggleBackground: hcmColors?.contrasts?.grey1111,
   labelColor: hcmColors?.contrasts?.grey125125,
@@ -49,6 +50,23 @@ const checkboxThemeOverrides = {
   checkedIconColor: hcmColors?.contrasts?.green4570,
   focusOutlineColor: hcmColors?.contrasts?.blue4570,
 }
+
+// The light overrides are dark-on-light, so in dark mode the label is black on
+// a dark page and the toggle's track disappears. Same roles, dark values.
+const darkCheckboxThemeOverrides = {
+  color: darkContrasts.grey125125,
+  toggleBackground: darkContrasts.grey125125,
+  labelColor: darkContrasts.grey125125,
+  background: darkContrasts.grey1111,
+  borderColor: darkContrasts.grey2424,
+  uncheckedIconColor: darkContrasts.white1010,
+  checkedBackground: darkContrasts.green4570,
+  checkedIconColor: darkContrasts.green4570,
+  focusOutlineColor: darkContrasts.blue4570,
+}
+
+const getCheckboxThemeOverrides = () =>
+  window.ENV?.color_scheme === 'dark' ? darkCheckboxThemeOverrides : lightCheckboxThemeOverrides
 
 type HighContrastLabelProps = {
   loading: boolean
@@ -172,7 +190,7 @@ export default function HighContrastModeToggle({isMobile}: HighContrastModeToggl
   return (
     <View as="div" margin={margins} data-testid="high-contrast-toggle">
       <Checkbox
-        themeOverride={checkboxThemeOverrides}
+        themeOverride={getCheckboxThemeOverrides()}
         variant="toggle"
         size="small"
         label={<HighContrastLabel loading={loading} isMobile={isMobile} />}

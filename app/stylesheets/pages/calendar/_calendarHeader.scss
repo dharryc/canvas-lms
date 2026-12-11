@@ -126,3 +126,42 @@
   box-shadow: inset 1px 0px 1px rgba(0, 0, 0, 0.3);
   padding: 1px 6px;
 }
+
+// FullCalendar's stylesheet fixes light colors. This file loads after it.
+.fc-unthemed {
+  .fc-divider,
+  .fc-row,
+  .fc-content,
+  .fc-popover,
+  .fc-list-view,
+  .fc-list-heading td {
+    border-color: $ic-border-light;
+  }
+
+  .fc-popover {
+    background-color: $ic-color-surface;
+  }
+
+  .fc-divider,
+  .fc-popover .fc-header,
+  .fc-list-heading td {
+    background: $ic-color-surface-secondary;
+  }
+
+  .fc-popover .fc-header .fc-close {
+    color: $ic-hint-text;
+  }
+
+  .fc-list-item:hover td {
+    background-color: $ic-list-item-background--hover;
+  }
+
+  .fc-disabled-day {
+    background: var(--ic-color-surface-panel, #d7d7d7);
+  }
+}
+
+.fc-basic-view .fc-day-top .fc-week-number {
+  background-color: $ic-color-surface-secondary;
+  color: $ic-hint-text;
+}

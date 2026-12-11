@@ -105,7 +105,8 @@ export const ConversationListItem = ({...props}) => {
             // TODO: Move these styles to a stylesheet once we are moved to the app/ directory
             // @ts-expect-error TS2322 (typescriptify)
             boxShadow: isHovering && 'inset -4px 0px 0px rgb(0, 142, 226)',
-            backgroundColor: props.isSelected && 'rgb(229,242,248)',
+            // Light fallback is the color this always had; dark mode sets the variable.
+            backgroundColor: props.isSelected ? 'var(--ic-color-surface-selected, rgb(229,242,248))' : undefined,
           }}
         >
           <View
@@ -175,7 +176,7 @@ export const ConversationListItem = ({...props}) => {
                     countUntil={99}
                     standalone={true}
                     themeOverride={{
-                      colorPrimary: colors.contrasts.grey125125,
+                      colorPrimary: `var(--ic-color-text-hint, ${colors.contrasts.grey125125})`,
                       borderRadius: '0.25rem',
                       fontSize: '0.8125rem',
                       // @ts-expect-error TS2322 (typescriptify)

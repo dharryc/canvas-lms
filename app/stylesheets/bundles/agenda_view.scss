@@ -40,7 +40,7 @@
 }
 
 .agenda-wrapper {
-  background-color: #fff;
+  background-color: $ic-color-surface;
   display: none;
   &.active {
     display: block;
@@ -177,7 +177,7 @@ span.agendaView--no-assignments {
 
   .fc-agendaWeek-view {
     .fc-body {
-      background-color: white;
+      background-color: $ic-color-surface;
     }
 
     .fc-divider {
@@ -253,7 +253,7 @@ span.agendaView--no-assignments {
     }
 
     .fc-body {
-      background-color: white;
+      background-color: $ic-color-surface;
     }
 
     .fc-today {
@@ -304,7 +304,7 @@ span.agendaView--no-assignments {
 }
 
 #calendar-list-holder, #other-calendars-list-holder, #undated-events {
-  background-color: #fff;
+  background-color: $ic-color-surface;
   max-height: 300px;
   overflow-y: auto;
   min-height: 100px;
@@ -315,7 +315,7 @@ span.agendaView--no-assignments {
   }
   .accounts-empty-state {
     @include fontSize(13px);
-    color: #888;
+    color: $ic-hint-text;
     margin: $ic-sp*1;
   }
 }

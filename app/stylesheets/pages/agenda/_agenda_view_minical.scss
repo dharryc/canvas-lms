@@ -21,7 +21,7 @@
 $mini-cal-highlight-border: #fa0;
 
 #minical {
-  background-color: #fff;
+  background-color: $ic-color-surface;
   text-shadow: none;
   border: 1px solid $ic-border-light;
   .fc-row .fc-content-skeleton {
@@ -30,7 +30,7 @@ $mini-cal-highlight-border: #fa0;
   .fc-toolbar {
     background: none;
     border-top: none;
-    color: #666;
+    color: var(--ic-color-text-muted, #666);
     text-shadow: none;
     padding: $ic-sp*0.5 0; // padding for top/bottom of toolbar
     display: flex; // allow divs below to flex
@@ -54,7 +54,7 @@ $mini-cal-highlight-border: #fa0;
     }
     .fc-clear {display: none;} // old way of clearing, don't need div for flexbox (it'll also break it)
     h2, .h2 {
-      color: #666;
+      color: var(--ic-color-text-muted, #666);
       border-bottom: none;
       margin: 0;
       padding: 0;
@@ -84,7 +84,7 @@ $mini-cal-highlight-border: #fa0;
 
   .fc-widget-content {
     background: none;
-    border: 1px solid #fff;
+    border: 1px solid $ic-color-surface;
     div {
       min-height: 0 !important;
     }

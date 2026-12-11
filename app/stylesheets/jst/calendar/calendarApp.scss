@@ -24,11 +24,11 @@
 
 .calendar, #calendar-drag-and-drop-container {
   .fc-view-container {
-    background-color: white;
+    background-color: $ic-color-surface;
   }
   .fc-month-view .fc-widget-header {
     @include fontSize(14px);
-    background-color: #f6f7f9;
+    background-color: var(--ic-color-surface-secondary, #f6f7f9);
     line-height: 35px;
     color: $ic-font-color--subdued;
     font-weight: bold;
@@ -50,7 +50,7 @@
   .fc-event-inner div {
     display: inline;
   }
-  background-color: white;
+  background-color: $ic-color-surface;
 }
 
 .event-details {
@@ -62,13 +62,13 @@
     }
   }
   &.carat-bottom .ui-menu-carat span {
-    border-color: white transparent;
+    border-color: #{$ic-color-surface} transparent;
   }
   position: absolute;
   z-index: 1000;
-  border: 1px solid #b0afaf;
+  border: 1px solid var(--ic-color-border-strong, #b0afaf);
   box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.6);
-  background-color: white;
+  background-color: $ic-color-surface;
   min-width: 320px;
   max-width: 500px;
   th {
@@ -87,7 +87,7 @@
 
 .event-details-timestring {
   margin: 5px 0 10px;
-  color: #666666;
+  color: var(--ic-color-text-hint, #666666);
   @include fontSize(14px);
 }
 
@@ -95,7 +95,7 @@
   a {
     padding-#{direction(right)}: 6px;
     line-height: 28px;
-    border-#{direction(right)}: 1px solid #333333;
+    border-#{direction(right)}: 1px solid var(--ic-color-text-body, #333333);
   }
   a:last-child {
     border-#{direction(right)}: none;
@@ -107,7 +107,7 @@
 .event-details-footer {
   @include clearfix;
   padding: 10px;
-  border-bottom: 1px solid #eeeeee;
+  border-bottom: 1px solid var(--ic-color-divider, #eeeeee);
   word-wrap: normal;
   &:last-child {
     border-bottom: none;
@@ -135,7 +135,7 @@
 .event-details-actual-context {
   font-size: 0.8em;
   font-style: italic;
-  color: #666666;
+  color: var(--ic-color-text-hint, #666666);
 }
 
 .event-detail-overflow {
@@ -170,21 +170,32 @@
   //these are just ui-state-default colors
   @include fontSize(12px);
   border: 1px solid $borderColorDefault;
-  color: $fcDefault;
+  color: var(--ic-color-button-text, #{$fcDefault});
   font-weight: normal;
-  background-image: linear-gradient(white, white 25%, #e6e6e6);
+  background-color: var(--ic-color-button-background, transparent);
+  background-image: linear-gradient(
+    var(--ic-color-button-background, white),
+    var(--ic-color-button-background, white) 25%,
+    var(--ic-color-button-background, #e6e6e6)
+  );
   text-shadow: var(--ic-text-shadow-light, 0 1px 1px rgba(255, 255, 255, 0.75));
-  border-bottom-color: #bbbbbb;
+  border-bottom-color: var(--ic-color-border-strong, #bbbbbb);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);
   & ~ .fc-button {
     border-#{direction(left)}: 0;
     margin-#{direction(left)}: 0;
   }
   &.fc-state-hover {
-    @include vertical-gradient(white, #dfdfdf);
+    background-image: linear-gradient(
+      var(--ic-color-button-background-hover, white),
+      var(--ic-color-button-background-hover, #dfdfdf)
+    );
   }
   &.fc-state-down {
-    @include vertical-gradient(#a8a8a8, #c6c6c6);
+    background-image: linear-gradient(
+      var(--ic-color-button-background-active, #a8a8a8),
+      var(--ic-color-button-background-active, #c6c6c6)
+    );
   }
   &.fc-state-disabled {
     opacity: 0.7;
