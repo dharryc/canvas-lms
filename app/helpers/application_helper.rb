@@ -302,6 +302,21 @@ module ApplicationHelper
     @current_user&.prefers_dark_mode? ? "dark" : "light"
   end
 
+  # The school's dark theme, when this page is dark and the school applied one.
+  # High contrast users get Canvas's fixed palette, as they do for the light
+  # theme. Without a dark theme, dark pages use Canvas's default dark accents.
+  def active_dark_brand_config
+    return nil unless active_color_scheme == "dark"
+    return nil if @current_user&.prefers_high_contrast?
+
+    @domain_root_account&.dark_brand_config
+  end
+
+  def active_dark_brand_config_url
+    path = active_dark_brand_config&.public_dark_css_path
+    path && "#{Canvas::Cdn.config.host}/#{path}"
+  end
+
   def css_url_for(bundle_name, plugin: false, force_high_contrast: false)
     bundle_path =
       if plugin

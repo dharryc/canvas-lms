@@ -47,6 +47,7 @@ class BrandConfigsController < ApplicationController
                baseBrandableVariables: BrandableCSS.all_brand_variable_values(base_brand_config),
                brandableVariableDefaults: BrandableCSS.variables_map,
                accountID: @account.id.to_s,
+               darkThemeUrl: (account_dark_theme_path(@account) if @account.root_account? && @account.feature_enabled?(:dark_mode)),
                sharedBrandConfigs: visible_shared_brand_configs.as_json(include_root: false, include: "brand_config"),
                activeBrandConfig: active_brand_config(ignore_parents: true).as_json(include_root: false)
              }

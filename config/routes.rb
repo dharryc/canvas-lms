@@ -768,6 +768,13 @@ CanvasRails::Application.routes.draw do
       post "brand_configs/save_to_user_session", action: :save_to_user_session
     end
 
+    scope(controller: :dark_themes) do
+      get "dark_theme", action: :show, as: :dark_theme
+      post "dark_theme/check", action: :check, as: :dark_theme_check
+      put "dark_theme", action: :update
+      delete "dark_theme", action: :destroy
+    end
+
     resources :role_overrides, only: [:index, :create] do
       collection do
         post :add_role

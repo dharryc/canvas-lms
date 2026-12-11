@@ -196,6 +196,30 @@ class BrandConfig < ApplicationRecord
     end
   end
 
+  # A dark theme has one file, the variables it sets scoped to dark pages.
+  # See BrandableCSS.dark_variables_as_css.
+  def public_dark_css_path
+    "#{public_folder}/dark-variables-#{BrandableCSS.default_variables_md5}.css"
+  end
+
+  def dark_css_file
+    public_brand_dir.join("dark-variables-#{BrandableCSS.default_variables_md5}.css")
+  end
+
+  def save_dark_css_file!
+    logger.info "saving dark brand variables file: #{dark_css_file}"
+    public_brand_dir.mkpath
+    dark_css_file.write(BrandableCSS.dark_variables_as_css(variables))
+    return unless Canvas::Cdn.enabled?
+
+    begin
+      s3_uploader.upload_file(public_dark_css_path)
+      File.delete(dark_css_file)
+    rescue Errno::ENOENT
+      # Another process already uploaded and cleaned up this file
+    end
+  end
+
   def s3_uploader
     @s3_uploader ||= Canvas::Cdn::S3Uploader.new
   end
@@ -256,6 +280,7 @@ class BrandConfig < ApplicationRecord
     unused_brand_config = BrandConfig
                           .where(md5:)
                           .where.not(Account.where("brand_config_md5=brand_configs.md5").arel.exists)
+                          .where.not(Account.where("dark_brand_config_md5=brand_configs.md5").arel.exists)
                           .where.not(SharedBrandConfig.where("brand_config_md5=brand_configs.md5").arel.exists)
                           .first
     unused_brand_config&.destroy
@@ -268,6 +293,7 @@ class BrandConfig < ApplicationRecord
       # to not clear out a theme someone was working on.
       .where(created_at: ...1.week.ago)
       .where.not(Account.where("brand_config_md5=brand_configs.md5").arel.exists)
+      .where.not(Account.where("dark_brand_config_md5=brand_configs.md5").arel.exists)
       .where.not(SharedBrandConfig.where("brand_config_md5=brand_configs.md5").arel.exists)
       .delete_all
   end

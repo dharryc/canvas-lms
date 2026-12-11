@@ -179,6 +179,8 @@ class Account < ApplicationRecord
   has_many :external_integration_keys, as: :context, inverse_of: :context, dependent: :destroy
   has_many :shared_brand_configs
   belongs_to :brand_config, foreign_key: "brand_config_md5", primary_key: "md5", inverse_of: :accounts
+  # The dark theme a school applied in the dark theme editor. See doc/dark_mode.md.
+  belongs_to :dark_brand_config, class_name: "BrandConfig", foreign_key: "dark_brand_config_md5", primary_key: "md5", inverse_of: false, optional: true
   has_many :blackout_dates, as: :context, inverse_of: :context
 
   before_validation :verify_unique_sis_source_id

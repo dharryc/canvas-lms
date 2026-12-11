@@ -114,6 +114,8 @@ interface CollectionViewProps {
   accountID: string
   brandableVariableDefaults?: BrandableVariableDefaults
   baseBrandableVariables?: BaseBrandableVariables
+  /** Set when this institution can build a dark theme (the dark_mode feature). */
+  darkThemeUrl?: string
 }
 
 export default function CollectionView(props: CollectionViewProps) {
@@ -123,6 +125,7 @@ export default function CollectionView(props: CollectionViewProps) {
     accountID,
     brandableVariableDefaults,
     baseBrandableVariables,
+    darkThemeUrl,
   } = props
   const [brandConfigBeingDeleted, setBrandConfigBeingDeleted] = useState<SharedBrandConfig | null>(
     null,
@@ -281,6 +284,11 @@ export default function CollectionView(props: CollectionViewProps) {
           <Grid.Col>
             <h1>{I18n.t('Themes')}</h1>
           </Grid.Col>
+          {darkThemeUrl && (
+            <Grid.Col width="auto">
+              <Button href={darkThemeUrl}>{I18n.t('Dark theme')}</Button>
+            </Grid.Col>
+          )}
           <Grid.Col width="auto">
             <NewTheme onNewTheme={onNewTheme} bases={bases} />
           </Grid.Col>

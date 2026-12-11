@@ -157,6 +157,8 @@ export interface EnvCommon {
   use_high_contrast: boolean
   /** The page's palette. See doc/dark_mode.md. */
   color_scheme: 'light' | 'dark'
+  /** A school's dark theme: brand variable names and hex colors. Set only on dark pages. */
+  dark_brand_variables?: Record<string, string> | null
   use_dyslexic_font?: boolean
   widget_dashboard?: boolean
   widget_dashboard_overridable?: boolean

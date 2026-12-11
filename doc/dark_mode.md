@@ -98,6 +98,25 @@ Variables in the dark theme, from `app/stylesheets/brandable_variables.json`:
 | Shared with the light theme | Favicons and tiles, watermark, custom messages, mobile variables |
 | Not used | The `login` group, since login pages stay light |
 
+**First version, built.** Admins of a root account with `dark_mode` open
+Themes > Dark theme (`accounts/:id/dark_theme`, `DarkThemesController`). It
+covers the six color variables above the navigation: primary color, link color
+and the two buttons. The page shows live contrast results and a preview, and
+Apply stays disabled until every check passes. The server runs the same checks
+(`lib/dark_theme.rb`) before it saves. The pairs and the editable variables
+are in `dark_palette.json` under `school_theme`, read by Ruby and by the editor
+(`ui/shared/react/darkThemeCheck.ts`).
+
+An applied theme is a `BrandConfig` whose id is stored in
+`accounts.dark_brand_config_md5`. Its stylesheet,
+`dark-variables-<digest>.css`, sets the school's variables under
+`html[data-color-scheme="dark"]`, which beats the dark palette whatever the
+load order, and the page links it after the light brand file. React gets the
+same colors in `ENV.dark_brand_variables`. High contrast ignores it. Not done
+yet: navigation colors, logos, sub-accounts, notifying a school when a base
+color change breaks its theme, and requiring a passing theme before dark mode
+is available.
+
 The theme check covers every foreground and background pair the theme can
 produce. Examples: links against page and card backgrounds; the primary color
 used as text in course navigation; button text against button background;
@@ -281,6 +300,15 @@ Use CSS custom properties, not new Sass variants:
 Design:
 
 - Semantic properties live in `app/stylesheets/base/_color_scheme.scss`.
+  - **One definition of the dark palette.** `app/stylesheets/dark_palette.json`
+    holds the base colors, the InstUI shades and the default dark accents, for
+    dark and dark high contrast. `script/generate_dark_palette.cjs` writes
+    `base/_dark_palette.scss` from it; `ui/shared/react/darkTheme.ts` reads it
+    directly. A value like `"@surface"` means "the same color as the base color
+    surface". Edit the JSON, run the script, and commit both; a test fails if
+    the generated file is stale. The JSON is also what a contrast checker (in
+    Ruby or JavaScript) should read, so the colors that are checked are the
+    colors that are drawn.
   - Six are in both palettes: `--ic-color-surface`,
     `--ic-color-surface-secondary`, `--ic-color-text`, `--ic-color-text-strong`,
     `--ic-color-text-muted` and `--ic-color-border`.
@@ -358,8 +386,8 @@ Design:
   `colors.ui`, sets the dark brand keys, and overrides the two places where
   the canvas theme darkens a brand color (outline primary buttons and link
   hover). It also overrides `Mask`, the backdrop behind modals, which InstUI
-  fixes at 75% white whatever the theme. Its base colors are the ones in `_color_scheme.scss` and must stay
-  in step with them.
+  fixes at 75% white whatever the theme. Its colors come from `app/stylesheets/dark_palette.json`, the
+  same file the stylesheets use (see below).
 - `getStableTheme` in `ui/shared/react/index.tsx` applies it when
   `ENV.color_scheme` is `"dark"`, with the high contrast palette when
   `ENV.use_high_contrast` is on. The scheme is part of its cache key.

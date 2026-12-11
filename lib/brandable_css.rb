@@ -208,6 +208,29 @@ module BrandableCSS
       }"
     end
 
+    # In the dark theme, hover and active shades move toward the text color, so
+    # the ones named "darkened" are lighter too (see base/_color_scheme.scss).
+    DARK_DERIVED_SHADES = {
+      "ic-brand-primary" => [5, 10, 15],
+      "ic-link-color" => [10],
+      "ic-brand-button--primary-bgd" => [5, 15],
+      "ic-brand-button--secondary-bgd" => [5, 15]
+    }.freeze
+
+    # The stylesheet for a school's dark theme: only the variables it set, with
+    # their derived shades. The selector is more specific than the dark palette's
+    # [data-color-scheme="dark"], so these win whatever the load order.
+    def dark_variables_as_css(variables)
+      declarations = variables.flat_map do |name, value|
+        shades = DARK_DERIVED_SHADES.fetch(name, []).flat_map do |percent|
+          lighter = CanvasColor::Color.new(value).lighten(percent / 100.0).to_s
+          ["darkened", "lightened"].map { |direction| ["#{name}-#{direction}-#{percent}", lighter] }
+        end
+        [[name, value]] + shades
+      end
+      "html[data-color-scheme=\"dark\"] {\n#{declarations.map { |k, v| "  --#{k}: #{v};" }.join("\n")}\n}\n"
+    end
+
     def public_brandable_css_folder
       Pathname.new("public/dist/brandable_css")
     end

@@ -51,67 +51,18 @@
 // they always had as the fallback, e.g. var(--ic-color-text-hint, #777), so
 // light pages don't change while the many slightly different light grays
 // are still around.
-$ic-dark-surface: #1B2330;
-$ic-dark-surface-secondary: #253443;
-$ic-dark-text: #FFFFFF;
-$ic-dark-text-muted: #C7CDD1;
-$ic-dark-text-hint: #9EA6AD;
-$ic-dark-border: #2E3E4E;
-$ic-dark-border-strong: #7D8A94;
-$ic-dark-code-text: #FF9EA1;
-$ic-dark-surface-hover: #22364A;
-$ic-dark-surface-selected: #284462;
-$ic-dark-button: #2E3E4E;
-$ic-dark-button-hover: #3A4C5E;
-$ic-dark-button-active: #24323F;
-// Behind dialogs. Light washes the page out with white; dark dims it.
-// ui/shared/react/darkTheme.ts uses the same color (grey100100op75) for
-// InstUI's modals.
-$ic-dark-overlay: rgba(#0B0F14, 0.75);
-
-// Status colors, as text and as tinted backgrounds. Each text color passes on
-// its own tint and on both surfaces. ui/shared/react/darkTheme.ts uses the
-// same colors for InstUI.
-$ic-dark-text-success: #51AE79;
-$ic-dark-text-danger: #F0777A;
-$ic-dark-text-alert: #DF8654;
-$ic-dark-tint-primary: #1B3450;
-$ic-dark-tint-success: #19352A;
-$ic-dark-tint-danger: #462528;
-$ic-dark-tint-alert: #43301F;
-
-// Canvas's default dark accents. Schools will set their own in their dark
-// theme (phase 3 of doc/dark_mode.md).
-$ic-dark-link: #64A6DA;
-$ic-dark-link-hover: #7FB5E0;
-$ic-dark-button-primary: #2B7ABC;
-$ic-dark-button-secondary: #4A5B68;
-
-@if $use_high_contrast {
-  $ic-dark-surface: #0B0F14;
-  $ic-dark-surface-secondary: #1A2128;
-  $ic-dark-text-muted: #D7DADE;
-  $ic-dark-text-hint: #C7CDD1;
-  $ic-dark-border: #8B969E;
-  $ic-dark-border-strong: #8B969E;
-  $ic-dark-surface-hover: #1F3550;
-  $ic-dark-surface-selected: #27466B;
-  $ic-dark-button: #1A2128;
-  $ic-dark-button-hover: #2E3E4E;
-  $ic-dark-button-active: #0B0F14;
-  $ic-dark-overlay: rgba(#000000, 0.75);
-  $ic-dark-text-success: #6FBC90;
-  $ic-dark-text-danger: #F39294;
-  $ic-dark-text-alert: #E59B73;
-  $ic-dark-tint-primary: #13263A;
-  $ic-dark-tint-success: #0E231A;
-  $ic-dark-tint-danger: #301619;
-  $ic-dark-tint-alert: #2E1F12;
-  $ic-dark-link: #7DB8E8;
-  $ic-dark-link-hover: #A6CFF0;
-  $ic-dark-button-primary: #0A5A9E;
-  $ic-dark-button-secondary: #2E3E4E;
-}
+//
+// The colors themselves live in dark_palette.json, the one definition of the
+// dark palette; ui/shared/react/darkTheme.ts reads the same file for InstUI.
+// base/_dark_palette.scss is generated from it (script/generate_dark_palette.cjs)
+// and defines $ic-dark-surface, $ic-dark-text and so on, with the high contrast
+// values when $use_high_contrast is set.
+//
+// Status colors there are text on the dark page and tinted backgrounds, and
+// each text color passes on its own tint and on both surfaces. The link and
+// button colors are Canvas's default dark accents; schools will set their own
+// in their dark theme (phase 3 of doc/dark_mode.md).
+@import "dark_palette";
 
 // Screens only: printing always uses the light palette.
 @media screen {
@@ -136,7 +87,9 @@ $ic-dark-button-secondary: #4A5B68;
     // only blur the text.
     --ic-text-shadow-light: none;
     // Fills that carry white text, where light uses the brand or link color.
-    --ic-color-fill-primary: #{$ic-dark-button-primary};
+    // These two follow the brand variables below, so a school's dark theme
+    // (see doc/dark_mode.md) reaches everything that reads them.
+    --ic-color-fill-primary: var(--ic-brand-button--primary-bgd);
     --ic-color-border-strong: #{$ic-dark-border-strong};
     --ic-color-surface-hover: #{$ic-dark-surface-hover};
     --ic-color-surface-selected: #{$ic-dark-surface-selected};
@@ -144,7 +97,7 @@ $ic-dark-button-secondary: #4A5B68;
     --ic-color-button-background-hover: #{$ic-dark-button-hover};
     --ic-color-button-background-active: #{$ic-dark-button-active};
     --ic-color-button-text: #{$ic-dark-text};
-    --ic-color-text-primary: #{$ic-dark-link};
+    --ic-color-text-primary: var(--ic-brand-primary);
     --ic-color-text-success: #{$ic-dark-text-success};
     --ic-color-text-danger: #{$ic-dark-text-danger};
     --ic-color-text-alert: #{$ic-dark-text-alert};
